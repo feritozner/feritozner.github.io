@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Sector 36 — Browser-based wave First-Person Shooter (FPS) built by Ferit Özner (Ferit Ozner / feritozner).">
+    <meta name="author" content="Ferit Özner">
+    <meta name="robots" content="index, follow">
+    <title>Sector 36 — Ferit Özner</title>
+    <link rel="canonical" href="https://feritozner.github.io/games/sector-36/">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Minimal Bar -->
+    <header class="g-header">
+        <div class="g-header-left">
+            <a href="../../index.html?return=1#games" class="g-brand">
+                <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M23.8 10.2 A 10.5 10.5 0 1 1 8.2 10.2" stroke="#cbd5e1" stroke-width="2.35" stroke-linecap="round"></path>
+                    <circle cx="12.5" cy="6.4" r="1.85" fill="#cbd5e1"></circle>
+                    <circle cx="19.5" cy="6.4" r="1.85" fill="#94a3b8"></circle>
+                    <path d="M13.6 13.2 H19.2 M13.6 13.2 V21.2 M13.6 17 H17.8" stroke="#f1f5f9" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="g-brand-text">Ferit Özner</span>
+            </a>
+            <span class="g-sep" aria-hidden="true">/</span>
+            <span class="g-badge mono">SECTOR 36</span>
+        </div>
+
+        <div class="g-header-right">
+            <label class="g-sens-control mono" title="Aim Sensitivity">
+                <span data-i18n="lbl_sens">SENS</span>
+                <input type="range" id="sens-slider" min="1" max="10" step="0.5" value="4.5">
+            </label>
+
+            <button type="button" id="mute-btn" class="g-icon-btn mono" onclick="toggleAudioMute()" title="Toggle Sound (M)">
+                <span id="mute-label">SFX: ON</span>
+            </button>
+
+            <button type="button" id="fs-btn" class="g-icon-btn mono" onclick="toggleFullscreen()" title="Expand / Fullscreen (F)">
+                <span id="fs-label">[ ]</span>
+            </button>
+
+            <div class="g-lang-switch" role="group" aria-label="Language">
+                <button type="button" class="g-lang-btn active" data-lang="en" onclick="setGameLang('en')">EN</button>
+                <button type="button" class="g-lang-btn" data-lang="tr" onclick="setGameLang('tr')">TR</button>
+            </div>
+
+            <a href="../../index.html?return=1#games" class="g-back-btn">
+                <span>&larr;</span>
+                <span data-i18n="btn_back">Games</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main id="game-stage" class="g-stage">
+        <div id="game-viewport" class="g-viewport">
+            <canvas id="game-canvas" width="640" height="360"></canvas>
+
+            <!-- Screen Feedback Vignette -->
+            <div id="fx-flash" class="fx-flash" aria-hidden="true"></div>
+
+            <!-- Live Game HUD -->
+            <div id="hud-layer" class="hud-layer">
+                <!-- Top Left: Minimap -->
+                <div class="hud-radar-box">
+                    <canvas id="radar-canvas" width="108" height="108"></canvas>
+                    <div class="radar-meta mono">
+                        <span id="hud-sector-pos">AREA B2</span>
+                        <span id="hud-hostiles">0 ENEMIES</span>
+                    </div>
+                </div>
+
+                <!-- Top Center (Touch Mode): Quick Pause Button -->
+                <button type="button" id="touch-pause-btn" class="touch-pause-btn mono" aria-label="Pause Game">
+                    || <span data-i18n="kb_pause">Pause</span>
+                </button>
+
+                <!-- Top Right: Wave & Score -->
+                <div class="hud-telemetry mono">
+                    <div class="tele-cell">
+                        <span class="tele-lbl" data-i18n="hud_wave">WAVE</span>
+                        <span id="hud-wave" class="tele-val">01</span>
+                    </div>
+                    <div class="tele-cell">
+                        <span class="tele-lbl" data-i18n="hud_score">SCORE</span>
+                        <span id="hud-score" class="tele-val">0</span>
+                    </div>
+                    <div class="tele-cell tele-cell-best">
+                        <span class="tele-lbl" data-i18n="hud_best">BEST</span>
+                        <span id="hud-best" class="tele-val tele-dim">0</span>
+                    </div>
+                </div>
+
+                <!-- Center: Crosshair & Hitmarker -->
+                <div id="hud-crosshair" class="hud-crosshair" aria-hidden="true">
+                    <span class="ch-line ch-top"></span>
+                    <span class="ch-line ch-right"></span>
+                    <span class="ch-line ch-bottom"></span>
+                    <span class="ch-line ch-left"></span>
+                    <span class="ch-dot"></span>
+                    <div id="hud-hitmarker" class="hud-hitmarker"></div>
+                </div>
+
+                <!-- Center Status Notification -->
+                <div id="hud-banner" class="hud-banner mono" aria-hidden="true"></div>
+
+                <!-- Bottom Status Strip (Health + Weapons + Ammo) -->
+                <div class="hud-bottom-bar mono">
+                    <div class="hud-vitals">
+                        <div class="vital-header">
+                            <span data-i18n="hud_health">HEALTH</span>
+                            <span id="hud-hp-num" class="vital-num">100</span>
+                        </div>
+                        <div class="vital-bar-track">
+                            <div id="hud-hp-bar" class="vital-bar-fill"></div>
+                        </div>
+                        <div class="stamina-track">
+                            <div id="hud-stamina-bar" class="stamina-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="hud-weapons">
+                        <button type="button" class="wpn-slot active" id="slot-0" data-slot="0">
+                            <span class="wpn-key">1</span>
+                            <span class="wpn-name" data-i18n="wpn_short_0">PISTOL</span>
+                        </button>
+                        <button type="button" class="wpn-slot locked" id="slot-1" data-slot="1">
+                            <span class="wpn-key">2</span>
+                            <span class="wpn-name" data-i18n="wpn_short_1">SHOTGUN</span>
+                        </button>
+                        <button type="button" class="wpn-slot locked" id="slot-2" data-slot="2">
+                            <span class="wpn-key">3</span>
+                            <span class="wpn-name" data-i18n="wpn_short_2">RIFLE</span>
+                        </button>
+                    </div>
+
+                    <div class="hud-ammo">
+                        <div class="ammo-lbl" id="hud-wpn-title">9MM PISTOL</div>
+                        <div class="ammo-nums">
+                            <span id="hud-mag" class="ammo-mag">12</span>
+                            <span class="ammo-sep">/</span>
+                            <span id="hud-res" class="ammo-res">&infin;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Dual-Thumb Touch Layer -->
+                <div id="touch-controls" class="touch-controls">
+                    <div id="touch-move-zone" class="touch-move-zone">
+                        <div id="joy-base" class="joy-base">
+                            <div id="joy-knob" class="joy-knob"></div>
+                        </div>
+                    </div>
+
+                    <div id="touch-look-zone" class="touch-look-zone"></div>
+
+                    <div class="touch-action-cluster mono">
+                        <button type="button" id="touch-reload-btn" class="touch-reload-btn" aria-label="Reload">R</button>
+                        <button type="button" id="touch-fire-btn" class="touch-fire-btn" aria-label="Fire">
+                            <span data-i18n="touch_fire">FIRE</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start / Pause / Game Over Overlay -->
+            <div id="menu-overlay" class="g-overlay">
+                <div class="g-modal">
+                    <div class="g-modal-tag mono" id="modal-tag" data-i18n="modal_genre_tag">FIRST-PERSON SHOOTER · 36×36 ARENA</div>
+                    <h1 class="g-modal-title" id="modal-title">SECTOR 36</h1>
+                    <p class="g-modal-desc" id="modal-desc" data-i18n="menu_intro">
+                        Survive escalating enemy waves across a 36×36 multi-room arena. Unlock the shotgun and assault rifle, and collect health kits and ammo boxes.
+                    </p>
+
+                    <div id="modal-stats" class="g-modal-stats mono" hidden>
+                        <div class="stat-pill">
+                            <span data-i18n="hud_wave">WAVE</span>
+                            <strong id="end-wave">1</strong>
+                        </div>
+                        <div class="stat-pill">
+                            <span data-i18n="hud_score">SCORE</span>
+                            <strong id="end-score">0</strong>
+                        </div>
+                        <div class="stat-pill">
+                            <span data-i18n="stat_kills">KILLS</span>
+                            <strong id="end-kills">0</strong>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Controls Guide -->
+                    <div class="g-keybinds g-keybinds-desktop mono">
+                        <div><kbd>W A S D</kbd> <span data-i18n="kb_move">Move</span></div>
+                        <div><kbd>SHIFT</kbd> <span data-i18n="kb_sprint">Sprint</span></div>
+                        <div><kbd>MOUSE</kbd> <span data-i18n="kb_shoot">Aim &amp; Fire</span></div>
+                        <div><kbd>1 2 3</kbd> <span data-i18n="kb_weapons">Weapons</span></div>
+                        <div><kbd>R</kbd> <span data-i18n="kb_reload">Reload</span></div>
+                        <div><kbd>ESC / P</kbd> <span data-i18n="kb_pause">Pause</span></div>
+                    </div>
+
+                    <!-- Mobile Controls Guide -->
+                    <div class="g-keybinds g-keybinds-touch mono">
+                        <div><kbd data-i18n="tb_left">LEFT STICK</kbd> <span data-i18n="tb_move_sprint">Move &amp; Sprint</span></div>
+                        <div><kbd data-i18n="tb_right">RIGHT DRAG</kbd> <span data-i18n="tb_aim">360° Aim</span></div>
+                        <div><kbd>FIRE + R</kbd> <span data-i18n="tb_fire_reload">Shoot &amp; Reload</span></div>
+                        <div><kbd>1 · 2 · 3</kbd> <span data-i18n="tb_tap_wpn">Tap Weapon</span></div>
+                    </div>
+
+                    <div class="g-modal-actions">
+                        <button type="button" id="primary-action-btn" class="g-btn-primary">
+                            <span id="primary-action-label" data-i18n="btn_start">Start Game</span>
+                        </button>
+                        <button type="button" id="restart-btn" class="g-btn-ghost" hidden onclick="restartMatch()">
+                            <span data-i18n="btn_restart">Restart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

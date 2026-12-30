@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="8-Ball Billiards — Browser-based Single-Player Pool Game vs AI &amp; Solo mode built by Ferit Özner (Ferit Ozner / feritozner).">
+    <meta name="author" content="Ferit Özner">
+    <meta name="robots" content="index, follow">
+    <title>8-Ball Billiards — Ferit Özner</title>
+    <link rel="canonical" href="https://feritozner.github.io/games/billiards/">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Control Header -->
+    <header class="b-header">
+        <div class="b-header-left">
+            <a href="../../index.html?return=1#games" class="b-brand" aria-label="Back to Games">
+                <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M23.8 10.2 A 10.5 10.5 0 1 1 8.2 10.2" stroke="#cbd5e1" stroke-width="2.35" stroke-linecap="round"></path>
+                    <circle cx="12.5" cy="6.4" r="1.85" fill="#cbd5e1"></circle>
+                    <circle cx="19.5" cy="6.4" r="1.85" fill="#94a3b8"></circle>
+                    <path d="M13.6 13.2 H19.2 M13.6 13.2 V21.2 M13.6 17 H17.8" stroke="#f1f5f9" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="b-brand-text">Ferit Özner</span>
+            </a>
+            <span class="b-sep" aria-hidden="true">/</span>
+            <span class="b-badge mono" data-i18n="game_title_badge">8-BALL POOL</span>
+        </div>
+
+        <div class="b-header-right">
+            <!-- Game Mode Switcher (8-Ball vs AI | Solo Clear) -->
+            <div class="b-seg-group mono" role="group" aria-label="Game Mode">
+                <button type="button" class="b-seg-btn active" data-mode="ai" onclick="setPoolMode('ai')" data-i18n="mode_ai">vs AI</button>
+                <button type="button" class="b-seg-btn" data-mode="solo" onclick="setPoolMode('solo')" data-i18n="mode_solo">Solo</button>
+            </div>
+
+            <!-- Toggleable Aim Assist Button -->
+            <button type="button" id="aim-toggle-btn" class="b-btn is-on mono" onclick="toggleAimAssist()" title="Toggle Aim Assist">
+                <span id="aim-toggle-label">AIM: ON</span>
+            </button>
+
+            <!-- Felt Color Selector (Green / Blue / Slate) -->
+            <div class="b-felt-picker" role="group" aria-label="Table Felt Color">
+                <button type="button" class="felt-dot felt-green active" data-felt="green" onclick="setFeltTheme('green')" title="Classic Green"></button>
+                <button type="button" class="felt-dot felt-blue" data-felt="blue" onclick="setFeltTheme('blue')" title="Tournament Blue"></button>
+                <button type="button" class="felt-dot felt-slate" data-felt="slate" onclick="setFeltTheme('slate')" title="Anthracite Slate"></button>
+            </div>
+
+            <button type="button" id="mute-btn" class="b-btn mono" onclick="togglePoolMute()" title="Toggle Sound">
+                <span id="mute-label">SFX: ON</span>
+            </button>
+
+            <button type="button" id="fs-btn" class="b-btn mono" onclick="togglePoolFullscreen()" title="Fullscreen">
+                <span id="fs-label">[ ]</span>
+            </button>
+
+            <div class="b-seg-group mono" role="group" aria-label="Language">
+                <button type="button" class="b-lang-btn active" data-lang="en" onclick="setPoolLang('en')">EN</button>
+                <button type="button" class="b-lang-btn" data-lang="tr" onclick="setPoolLang('tr')">TR</button>
+            </div>
+
+            <a href="../../index.html?return=1#games" class="b-back-btn">
+                <span>&larr;</span>
+                <span class="b-back-label" data-i18n="btn_back">Games</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Match Status & Rack Strip -->
+    <section class="b-hud-strip" aria-label="Match Scoreboard">
+        <!-- 8-Ball vs AI HUD -->
+        <div id="hud-ai-row" class="hud-row">
+            <div id="card-player" class="player-card is-turn">
+                <div class="p-card-top">
+                    <span class="p-name" data-i18n="lbl_you">YOU</span>
+                    <span id="p1-group-tag" class="p-group-tag mono">OPEN</span>
+                </div>
+                <div id="p1-balls" class="p-mini-rack"></div>
+            </div>
+
+            <div class="hud-center-status">
+                <div id="status-pill" class="status-pill">Your Turn — Break Shot</div>
+                <button type="button" class="b-reset-link mono" onclick="startNewRack()" title="New Game">
+                    &#8635; <span data-i18n="btn_new_rack">New Rack</span>
+                </button>
+            </div>
+
+            <div id="card-ai" class="player-card player-card-right">
+                <div class="p-card-top">
+                    <button type="button" id="ai-diff-btn" class="ai-diff-pill mono" onclick="cycleAiDifficulty()" title="Change AI Skill">
+                        AI: NORMAL
+                    </button>
+                    <span id="p2-group-tag" class="p-group-tag mono">OPEN</span>
+                </div>
+                <div id="p2-balls" class="p-mini-rack p-mini-rack-right"></div>
+            </div>
+        </div>
+
+        <!-- Solo Clear HUD -->
+        <div id="hud-solo-row" class="hud-row" hidden>
+            <div class="solo-stats mono">
+                <div class="solo-stat">
+                    <span data-i18n="solo_left">BALLS LEFT</span>
+                    <strong id="solo-left-val">15</strong>
+                </div>
+                <div class="solo-stat">
+                    <span data-i18n="solo_shots">SHOTS</span>
+                    <strong id="solo-shots-val">0</strong>
+                </div>
+                <div class="solo-stat">
+                    <span data-i18n="solo_streak">STREAK</span>
+                    <strong id="solo-streak-val">0</strong>
+                </div>
+                <div class="solo-stat">
+                    <span data-i18n="solo_best">BEST</span>
+                    <strong id="solo-best-val">&mdash;</strong>
+                </div>
+            </div>
+
+            <div class="hud-center-status">
+                <div id="solo-status-pill" class="status-pill">Solo Clear — Break the Rack</div>
+                <button type="button" class="b-reset-link mono" onclick="startNewRack()">
+                    &#8635; <span data-i18n="btn_new_rack">New Rack</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Table Stage + Cue Power & Spin Dock -->
+    <main id="arena-stage" class="b-arena">
+        <div id="table-stage" class="b-table-stage">
+            <canvas id="pool-canvas" width="984" height="544"></canvas>
+        </div>
+
+        <!-- Side Control Dock: Cue Spin (English) + Pull-Back Power Slider -->
+        <aside class="b-dock" aria-label="Shot Controls">
+            <!-- Cue Ball Spin Widget -->
+            <div class="spin-box">
+                <div class="dock-lbl mono" data-i18n="lbl_spin">SPIN</div>
+                <div id="spin-pad" class="spin-pad" title="Drag to apply Follow / Draw / Side Spin">
+                    <span class="spin-axis spin-axis-h"></span>
+                    <span class="spin-axis spin-axis-v"></span>
+                    <span id="spin-dot" class="spin-dot"></span>
+                </div>
+                <button type="button" id="spin-reset-btn" class="spin-reset-btn mono" onclick="resetCueSpin()" data-i18n="btn_center">Center</button>
+            </div>
+
+            <!-- Pull-Back Cue Power Slider (Essential on Mobile, Optional on Desktop) -->
+            <div class="power-box">
+                <div class="dock-lbl mono">
+                    <span data-i18n="lbl_power">POWER</span>
+                    <span id="power-pct" class="power-pct">0%</span>
+                </div>
+                <div id="power-track" class="power-track" title="Pull down and release to shoot">
+                    <div id="power-fill" class="power-fill"></div>
+                    <div id="power-cue-stick" class="power-cue-stick">
+                        <span class="cue-tip"></span>
+                        <span class="cue-shaft"></span>
+                        <span class="cue-butt"></span>
+                    </div>
+                </div>
+                <div class="power-hint mono" data-i18n="lbl_pull">PULL</div>
+            </div>
+        </aside>
+
+        <!-- End-of-Match Summary Modal -->
+        <div id="result-overlay" class="b-overlay" hidden>
+            <div class="b-modal">
+                <div id="res-tag" class="b-modal-tag mono">MATCH COMPLETE</div>
+                <h2 id="res-title" class="b-modal-title">Victory</h2>
+                <p id="res-desc" class="b-modal-desc">You pocketed the 8-ball legally and won the frame.</p>
+
+                <div class="b-modal-stats mono">
+                    <div class="m-stat">
+                        <span data-i18n="solo_shots">SHOTS</span>
+                        <strong id="res-shots">0</strong>
+                    </div>
+                    <div class="m-stat">
+                        <span data-i18n="stat_pocketed">POCKETED</span>
+                        <strong id="res-pocketed">0</strong>
+                    </div>
+                    <div class="m-stat">
+                        <span data-i18n="stat_max_streak">BEST STREAK</span>
+                        <strong id="res-streak">0</strong>
+                    </div>
+                </div>
+
+                <div class="b-modal-actions">
+                    <button type="button" class="b-btn-primary" onclick="startNewRack()">
+                        <span data-i18n="btn_play_again">Play Again</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

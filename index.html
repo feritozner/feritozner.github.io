@@ -1,50 +1,881 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ferit Özner | Cybersecurity Researcher specializing in Web Application Security, Penetration Testing, and Vulnerability Analysis.">
-    <title>Ferit Özner</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <title>Ferit Özner (Ferit Ozner) — Cyber Security Researcher | @feritozner</title>
+    <meta name="description" content="Ferit Özner (Ferit Ozner / feritozner) — Cyber Security Researcher &amp; Application Security Specialist in Istanbul. CVE vulnerability advisories, open-source security projects (CurlParser, Bytar, ThreatPot, Produck, MIRAS), and freelance web penetration testing.">
+    <meta name="author" content="Ferit Özner">
+    <meta name="keywords" content="Ferit Özner, Ferit Ozner, feritozner, Cyber Security Researcher, Siber Güvenlik Araştırmacısı, Application Security, Web Penetration Testing, CVE Researcher, AppSec, Istanbul">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://feritozner.github.io/">
+    <link rel="alternate" hreflang="en" href="https://feritozner.github.io/">
+    <link rel="alternate" hreflang="tr" href="https://feritozner.github.io/">
+    <link rel="alternate" hreflang="x-default" href="https://feritozner.github.io/">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Ferit Özner">
+    <meta property="og:title" content="Ferit Özner (Ferit Ozner) — Cyber Security Researcher">
+    <meta property="og:description" content="Cyber Security Researcher &amp; Application Security Specialist (@feritozner). CVE advisories, open-source security tooling, and penetration testing.">
+    <meta property="og:url" content="https://feritozner.github.io/">
+    <meta property="og:image" content="https://feritozner.github.io/assets/pp.jpg">
+    <meta property="og:image:alt" content="Ferit Özner — Cyber Security Researcher">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta property="profile:first_name" content="Ferit">
+    <meta property="profile:last_name" content="Özner">
+    <meta property="profile:username" content="feritozner">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@FeritOzner">
+    <meta name="twitter:creator" content="@FeritOzner">
+    <meta name="twitter:title" content="Ferit Özner (Ferit Ozner) — Cyber Security Researcher">
+    <meta name="twitter:description" content="Cyber Security Researcher &amp; Application Security Specialist (@feritozner). CVE advisories, AppSec tools, and penetration testing.">
+    <meta name="twitter:image" content="https://feritozner.github.io/assets/pp.jpg">
+
+    <!-- Structured Data: ProfilePage, Person & WebSite (Ferit Özner / Ferit Ozner / feritozner) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ProfilePage",
+                "@id": "https://feritozner.github.io/#profilepage",
+                "url": "https://feritozner.github.io/",
+                "name": "Ferit Özner (Ferit Ozner) — Cyber Security Researcher",
+                "inLanguage": ["en", "tr"],
+                "mainEntity": {
+                    "@id": "https://feritozner.github.io/#person"
+                }
+            },
+            {
+                "@type": "Person",
+                "@id": "https://feritozner.github.io/#person",
+                "name": "Ferit Özner",
+                "alternateName": [
+                    "Ferit Ozner",
+                    "feritozner",
+                    "@feritozner"
+                ],
+                "givenName": "Ferit",
+                "familyName": "Özner",
+                "jobTitle": "Cyber Security Researcher",
+                "description": "Cyber Security Researcher and Application Security Specialist focusing on web application penetration testing, CVE vulnerability research, and security software engineering.",
+                "url": "https://feritozner.github.io/",
+                "image": "https://feritozner.github.io/assets/pp.jpg",
+                "email": "mailto:feritozner@gmail.com",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Istanbul",
+                    "addressCountry": "TR"
+                },
+                "alumniOf": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "Düzce University"
+                },
+                "knowsAbout": [
+                    "Cyber Security",
+                    "Application Security",
+                    "Web Application Penetration Testing",
+                    "Vulnerability Research",
+                    "CVE Disclosures",
+                    "Software Quality Assurance",
+                    "Go Programming"
+                ],
+                "sameAs": [
+                    "https://github.com/feritozner",
+                    "https://www.linkedin.com/in/ferit-ozner",
+                    "https://medium.com/@feritozner",
+                    "https://x.com/FeritOzner",
+                    "https://www.instagram.com/feritozner"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://feritozner.github.io/#website",
+                "url": "https://feritozner.github.io/",
+                "name": "Ferit Özner",
+                "alternateName": [
+                    "Ferit Ozner",
+                    "feritozner"
+                ],
+                "inLanguage": ["en", "tr"],
+                "publisher": {
+                    "@id": "https://feritozner.github.io/#person"
+                }
+            }
+        ]
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            var t = localStorage.getItem('fo_theme');
+            document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <div class="main-frame">
-        <!-- Upper Menu and Theme Toggle Buttons -->
-        <header class="top-header">
-            <nav class="nav-menu">
-                <button class="hamburger" id="hamburger-btn" aria-label="Menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <ul id="nav-links">
-                    <li><a href="#" class="active" onclick="loadPage('portfolio', event)">Portfolio</a></li>
-                    <li><a href="#" onclick="loadPage('methodology', event)">Web Pentest Methodology</a></li>
-                    <li><a href="#" onclick="loadPage('projects', event)">Projects</a></li>
-                    <li><a href="#" onclick="loadPage('dorker', event)">Google Dorker</a></li>
-                </ul>
-            </nav>
-
-            <div class="theme-toggle-wrapper">
-                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <button id="vc-theme-toggle" class="theme-toggle-btn vc-btn" aria-label="Vice City Theme">
-                    🌴 VC
-                </button>
-            </div>
-        </header>
-
-        <!-- All html files will be loaded here -->
-        <div id="page-content">
-            <!-- Content will be loaded here by JavaScript -->
+    <!-- Zero-cost keyboard typing intro overlay -->
+    <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+        <div class="intro-stage">
+            <span id="intro-text" class="intro-text"></span><span id="intro-cursor" class="intro-cursor"></span>
         </div>
-        
-        <footer>
-            <small>Ferit Özner Portfolio | ZmxhZ2lve3RoMTVfMTVfbjB0X2N0Zn0= </small>
-        </footer>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Multi-layered Arctic Cyan + Deep Indigo + Cold Silver Ambient Backlight -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Top Corporate Navigation -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#about" class="brand" onclick="switchView('about', event)">
+                <svg class="brand-mark" width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="nav-orbital-grad" x1="4" y1="5" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#f1f5f9"></stop>
+                            <stop offset="55%" stop-color="#94a3b8"></stop>
+                            <stop offset="100%" stop-color="#8b83ba"></stop>
+                        </linearGradient>
+                    </defs>
+                    <path d="M23.8 10.2 A 10.5 10.5 0 1 1 8.2 10.2" stroke="url(#nav-orbital-grad)" stroke-width="2.35" stroke-linecap="round"></path>
+                    <circle cx="12.5" cy="6.4" r="1.85" fill="#cbd5e1"></circle>
+                    <circle cx="19.5" cy="6.4" r="1.85" fill="#9d95c7"></circle>
+                    <path d="M13.6 13.2 H19.2 M13.6 13.2 V21.2 M13.6 17 H17.8" stroke="#f1f5f9" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="brand-name">Ferit Özner</span>
+            </a>
+
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="3" y1="7" x2="21" y2="7"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="17" x2="21" y2="17"></line>
+                </svg>
+            </button>
+
+            <nav id="main-nav" class="main-nav" aria-label="Primary">
+                <button type="button" class="nav-link active" data-view="about" data-i18n="nav_about" onclick="switchView('about', event)">About Me</button>
+                <button type="button" class="nav-link" data-view="projects" data-i18n="nav_projects" onclick="switchView('projects', event)">Projects</button>
+                <button type="button" class="nav-link" data-view="services" data-i18n="nav_services" onclick="switchView('services', event)">Services</button>
+                <button type="button" class="nav-link" data-view="contact" data-i18n="nav_contact" onclick="switchView('contact', event)">Contact Me</button>
+                <div id="extras-dropdown" class="extras-dropdown">
+                    <button type="button" id="extras-toggle-btn" class="nav-link extras-trigger" aria-haspopup="true" aria-expanded="false">
+                        <span data-i18n="nav_extras">Extras</span>
+                        <svg class="extras-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div id="extras-menu" class="extras-menu" role="menu" aria-label="Extras">
+                        <a href="workbench/index.html" class="extras-item" role="menuitem">
+                            <span>AppSec Workbench</span>
+                            <svg class="extras-item-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+                        <a href="old/index.html" class="extras-item" role="menuitem">
+                            <span data-i18n="nav_old">Old Portfolio</span>
+                            <svg class="extras-item-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#games" class="extras-item" data-view="games" role="menuitem" onclick="switchView('games', event)">
+                            <span data-i18n="nav_games">Games</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div id="header-actions" class="header-actions">
+                <button type="button" id="theme-toggle-btn" class="theme-btn" onclick="toggleSiteTheme()" aria-label="Toggle color theme" title="Toggle Light / Dark Theme">
+                    <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                    <button type="button" class="lang-btn" data-lang="tr" onclick="setLanguage('tr')">TR</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Architectural Grid Shell -->
+    <main class="arch-shell">
+
+        <!-- ==========================================
+             VIEW 1: ABOUT ME (MINIMAL PORTFOLIO DATA)
+             ========================================== -->
+        <section id="view-about" class="spa-view active" aria-labelledby="about-heading">
+            <div class="arch-block profile-hero">
+                <div class="profile-identity">
+                    <img src="assets/pp.jpg" alt="Ferit Özner" class="profile-avatar" width="76" height="76">
+                    <div class="profile-meta">
+                        <h1 id="about-heading" class="silver-heading hero-name">Ferit Özner</h1>
+                        <p class="profile-role" data-i18n="role_title">Cyber Security Researcher</p>
+                        <div class="profile-submeta">
+                            <span class="meta-item">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                <span data-i18n="location">Istanbul, Turkey</span>
+                            </span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <a href="mailto:feritozner@gmail.com" class="meta-item meta-link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                                <span>feritozner@gmail.com</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <!-- Left: CVE Advisories -->
+                <div class="arch-cell cve-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title" data-i18n="cve_heading">CVE Records</h2>
+                        <a href="https://github.com/feritozner/My_CVE_Records" target="_blank" rel="noopener noreferrer" class="text-action">
+                            <span data-i18n="cve_repo_btn">Detailed CVE Repository</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="corp-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_id">ID</th>
+                                    <th data-i18n="th_vuln">Vulnerability</th>
+                                    <th data-i18n="th_cvss">CVSS</th>
+                                    <th data-i18n="th_severity">Severity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-10161" target="_blank" rel="noopener noreferrer" class="cve-link">CVE-2025-10161</a></td>
+                                    <td>Authentication Bypass</td>
+                                    <td class="mono">7.3</td>
+                                    <td><span class="sev-pill sev-high">HIGH</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-14343" target="_blank" rel="noopener noreferrer" class="cve-link">CVE-2025-14343</a></td>
+                                    <td>Reflected XSS</td>
+                                    <td class="mono">7.6</td>
+                                    <td><span class="sev-pill sev-high">HIGH</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-2347" target="_blank" rel="noopener noreferrer" class="cve-link">CVE-2026-2347</a></td>
+                                    <td>IDOR</td>
+                                    <td class="mono">9.8</td>
+                                    <td><span class="sev-pill sev-critical">CRITICAL</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-3953" target="_blank" rel="noopener noreferrer" class="cve-link">CVE-2026-3953</a></td>
+                                    <td>Reflected XSS</td>
+                                    <td class="mono">8.8</td>
+                                    <td><span class="sev-pill sev-high">HIGH</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-5792" target="_blank" rel="noopener noreferrer" class="cve-link">CVE-2026-5792</a></td>
+                                    <td>Authentication Bypass</td>
+                                    <td class="mono">6.5</td>
+                                    <td><span class="sev-pill sev-medium">MEDIUM</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-5793" target="_blank" rel="noopener noreferrer" class="cve-link">CVE-2026-5793</a></td>
+                                    <td>Reflected XSS</td>
+                                    <td class="mono">6.1</td>
+                                    <td><span class="sev-pill sev-medium">MEDIUM</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-5800" target="_blank" rel="noopener noreferrer" class="cve-link">CVE-2026-5800</a></td>
+                                    <td>Reflected XSS</td>
+                                    <td class="mono">6.1</td>
+                                    <td><span class="sev-pill sev-medium">MEDIUM</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-5955" target="_blank" rel="noopener noreferrer" class="cve-link">CVE-2026-5955</a></td>
+                                    <td>SQL Injection</td>
+                                    <td class="mono">9.8</td>
+                                    <td><span class="sev-pill sev-critical">CRITICAL</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-6223" target="_blank" rel="noopener noreferrer" class="cve-link">CVE-2026-6223</a></td>
+                                    <td>OTP Bypass</td>
+                                    <td class="mono">9.4</td>
+                                    <td><span class="sev-pill sev-critical">CRITICAL</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right: Experience, Certifications, Education -->
+                <div class="side-stack">
+                    <div class="arch-cell">
+                        <div class="panel-header">
+                            <h2 class="panel-title" data-i18n="exp_heading">Experience</h2>
+                        </div>
+                        <div class="timeline-list">
+                            <div class="timeline-group">
+                                <div class="company-name">VENHANCER</div>
+                                <div class="role-row">
+                                    <div class="role-main">
+                                        <span class="role-name">Security & SQA Engineer</span>
+                                        <span class="tag-subtle" data-i18n="type_parttime">Part-Time</span>
+                                    </div>
+                                    <span class="role-date" data-i18n="date_ven_ft">Aug 2026 – Present</span>
+                                </div>
+                                <div class="role-row">
+                                    <div class="role-main">
+                                        <span class="role-name">QA Tester</span>
+                                        <span class="tag-subtle" data-i18n="type_intern">Intern</span>
+                                    </div>
+                                    <span class="role-date" data-i18n="date_ven_int">Apr 2026 – Jul 2026</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline-group">
+                                <div class="company-name">Privia Security A.Ş</div>
+                                <div class="role-row">
+                                    <div class="role-main">
+                                        <span class="role-name">Application Security Specialist</span>
+                                        <span class="tag-subtle" data-i18n="type_parttime">Part-Time</span>
+                                    </div>
+                                    <span class="role-date" data-i18n="date_privia_pt">Oct 2024 – Jul 2025</span>
+                                </div>
+                                <div class="role-row">
+                                    <div class="role-main">
+                                        <span class="role-name">Cyber Security Intern</span>
+                                        <span class="tag-subtle" data-i18n="type_intern">Intern</span>
+                                    </div>
+                                    <span class="role-date" data-i18n="date_privia_int">Jun 2024 – Oct 2024</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline-group">
+                                <div class="company-name" data-i18n="exp_indep">Independent Security Researcher</div>
+                                <div class="role-row">
+                                    <div class="role-main">
+                                        <span class="tag-subtle" data-i18n="type_freelance">Freelance</span>
+                                    </div>
+                                    <span class="role-date" data-i18n="date_indep">Jul 2025 – Present</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline-group">
+                                <div class="company-name">DUSIBER Community</div>
+                                <div class="role-row">
+                                    <div class="role-main">
+                                        <span class="role-name" data-i18n="role_board">Community Board Member</span>
+                                        <span class="tag-subtle" data-i18n="type_volunteer">Volunteer</span>
+                                    </div>
+                                    <span class="role-date" data-i18n="date_dusiber">Mar 2024 – Jan 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arch-cell">
+                        <div class="panel-header">
+                            <h2 class="panel-title" data-i18n="cert_heading">Certifications</h2>
+                        </div>
+                        <div class="cert-stack">
+                            <div class="cert-item">
+                                <div>
+                                    <div class="cert-title">Certified Web Security Expert (CWSE)</div>
+                                    <div class="cert-issuer">Hackviser</div>
+                                </div>
+                                <a href="https://hackviser.com/verify?id=HV-CWSE-C780LJXK" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-xs">
+                                    <span data-i18n="verify_btn">Verify</span>
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="cert-item">
+                                <div>
+                                    <div class="cert-title">Certified Associate Penetration Tester (CAPT)</div>
+                                    <div class="cert-issuer">Hackviser</div>
+                                </div>
+                                <a href="https://hackviser.com/verify?id=HV-CAPT-BC5K98WA" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-xs">
+                                    <span data-i18n="verify_btn">Verify</span>
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arch-cell">
+                        <div class="panel-header">
+                            <h2 class="panel-title" data-i18n="edu_heading">Education</h2>
+                        </div>
+                        <div class="edu-card">
+                            <div class="company-name" data-i18n="edu_dept">Computer Engineering</div>
+                            <div class="edu-sub">
+                                <span data-i18n="edu_uni">Faculty of Engineering · Duzce University</span>
+                                <span class="role-date">2022 – 2027</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 2: PROJECTS (CORPORATE SHOWCASE WITH GITHUB CTAS)
+             ========================================== -->
+        <section id="view-projects" class="spa-view" aria-labelledby="projects-heading">
+            <div class="arch-block section-intro">
+                <h1 id="projects-heading" class="silver-heading page-title" data-i18n="projects_title">Projects</h1>
+                <p class="section-lead" data-i18n="projects_lead">Application security workspaces, ML-powered defense systems, threat hunting platforms, and offensive security tools.</p>
+            </div>
+
+            <!-- Dynamically rendered from PROJECTS_DATA in js/script.js (pre-populated for crawlers) -->
+            <div id="projects-showcase-list" class="products-showcase-list">
+                <article class="arch-block">
+                    <h2>Produck — Encrypted Local-First AppSec Workspace</h2>
+                    <p>All-in-one local-first attack surface, HTTP/WebSocket interception proxy, vulnerability analytics, and bilingual pentest reporting platform by Ferit Özner (feritozner).</p>
+                </article>
+                <article class="arch-block">
+                    <h2><a href="https://github.com/feritozner/curlparser">CurlParser — Zero-Dependency Go HTTP Workbench</a></h2>
+                    <p>Lightweight local HTTP request manipulation, multi-shell cURL parser, and response replay workbench written in Go by Ferit Özner.</p>
+                </article>
+                <article class="arch-block">
+                    <h2><a href="https://github.com/feritozner/Bytar">Bytar — Windows Network &amp; Process Threat Hunting</a></h2>
+                    <p>Windows TCP/UDP socket-to-process attribution, GeoIP intelligence, Web Threat Console, and interactive CLI by Ferit Özner.</p>
+                </article>
+                <article class="arch-block">
+                    <h2>MIRAS — Machine Learning Hybrid Web Application Firewall (WAF)</h2>
+                    <p>Ensemble ML and OpenResty/Lua edge WAF inspecting HTTP and live WebSocket traffic with real-time Threat Graph analytics by Ferit Özner.</p>
+                </article>
+                <article class="arch-block">
+                    <h2><a href="https://github.com/feritozner/ThreatPot">ThreatPot — High-Interaction Web Honeypot Framework</a></h2>
+                    <p>Tactical Go deception and web honeypot framework simulating enterprise SSO portals and APIs to capture live exploit payloads by Ferit Özner.</p>
+                </article>
+            </div>
+
+            <!-- Bottom All-Projects GitHub CTA -->
+            <div class="arch-block projects-footer-cta">
+                <div class="projects-footer-inner">
+                    <p class="projects-footer-text" data-i18n="projects_more_desc">Explore additional open-source security tools, research repositories, and scripts on GitHub.</p>
+                    <a href="https://github.com/feritozner?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0.3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 0.3z"></path>
+                        </svg>
+                        <span data-i18n="projects_all_btn">View All Projects on GitHub</span>
+                        <span>&#8599;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 3: SERVICES (FREELANCE PENTEST, OFFERS & PARTNERSHIPS)
+             ========================================== -->
+        <section id="view-services" class="spa-view" aria-labelledby="services-heading">
+            <div class="arch-block services-hero">
+                <div class="availability-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span data-i18n="srv_badge">Available for Engagements &amp; Opportunities</span>
+                </div>
+
+                <h1 id="services-heading" class="silver-heading page-title" data-i18n="services_title">Services &amp; Collaboration</h1>
+                <p class="services-statement" data-i18n="services_statement">
+                    I am currently available for freelance web application penetration testing engagements, and I am always open to new job offers, career opportunities, and strategic partnerships. To discuss a security assessment, role, or collaboration, please reach out directly via email.
+                </p>
+
+                <div class="cta-row services-cta">
+                    <a href="mailto:feritozner@gmail.com" class="btn-primary">
+                        <span data-i18n="srv_mail_cta">Send Email — feritozner@gmail.com</span>
+                        <span>&rsaquo;</span>
+                    </a>
+                    <button type="button" class="btn-ghost" onclick="copyEmailAddress('.copy-email-label')">
+                        <span class="copy-email-label" data-i18n="btn_copy_email">Copy Email</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <article class="arch-cell service-card">
+                    <span class="mono-index">01</span>
+                    <h2 class="service-name" data-i18n="srv_1_title">Freelance Penetration Testing</h2>
+                    <p class="service-desc" data-i18n="srv_1_desc">In-depth manual security testing for web applications and APIs, uncovering authentication flaws, broken access control, and critical business logic vulnerabilities.</p>
+                </article>
+
+                <article class="arch-cell service-card">
+                    <span class="mono-index">02</span>
+                    <h2 class="service-name" data-i18n="srv_2_title">Career &amp; Job Opportunities</h2>
+                    <p class="service-desc" data-i18n="srv_2_desc">Open to full-time, part-time, or remote roles in Application Security, Penetration Testing, Vulnerability Research, and QA Engineering.</p>
+                </article>
+
+                <article class="arch-cell service-card">
+                    <span class="mono-index">03</span>
+                    <h2 class="service-name" data-i18n="srv_3_title">Partnerships &amp; Joint Projects</h2>
+                    <p class="service-desc" data-i18n="srv_3_desc">Always open to collaborating with security teams, startups, and researchers on security tooling, consultancy partnerships, and technical initiatives.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 4: CONTACT ME (DIRECT INBOX & FLOATING VERTICAL CHANNELS)
+             ========================================== -->
+        <section id="view-contact" class="spa-view" aria-labelledby="contact-heading">
+            <div class="contact-split">
+                <!-- Left: Direct Communication & Inbox Card -->
+                <div class="contact-info-pane">
+                    <div>
+                        <div class="availability-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span data-i18n="contact_badge">Direct Communication</span>
+                        </div>
+
+                        <h1 id="contact-heading" class="silver-heading page-title" data-i18n="contact_title">Get in Touch</h1>
+                        <p class="contact-lead-copy" data-i18n="contact_desc">
+                            For freelance penetration testing engagements, career opportunities, or technical partnerships, reach out directly via email or connect through official channels.
+                        </p>
+                    </div>
+
+                    <div class="contact-direct-stack">
+                        <div class="inbox-card">
+                            <div class="inbox-label mono" data-i18n="contact_inbox_label">PRIMARY INBOX</div>
+                            <div class="inbox-main">
+                                <span class="inbox-address mono">feritozner@gmail.com</span>
+                                <div class="inbox-actions">
+                                    <button type="button" class="btn-ghost btn-xs" onclick="copyEmailAddress('.copy-email-label')">
+                                        <span class="copy-email-label" data-i18n="btn_copy_email">Copy Email</span>
+                                    </button>
+                                    <a href="mailto:feritozner@gmail.com" class="btn-primary btn-xs">
+                                        <span data-i18n="btn_open_mail">Mail</span>
+                                        <span>&#8599;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-meta-strip">
+                            <div class="contact-meta-box">
+                                <span class="meta-box-label mono" data-i18n="meta_loc_label">LOCATION</span>
+                                <span class="meta-box-val" data-i18n="location">Istanbul, Turkey</span>
+                            </div>
+                            <div class="contact-meta-box">
+                                <span class="meta-box-label mono" data-i18n="meta_tz_label">TIMEZONE</span>
+                                <span class="meta-box-val mono">TRT (UTC+3)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Separated Vertical Social & Platform Cards -->
+                <div class="social-stack-pane">
+                    <div class="social-stack-header">
+                        <h2 class="panel-title" data-i18n="channels_heading">Official Profiles &amp; Networks</h2>
+                    </div>
+
+                    <div class="social-vertical-list">
+                        <a href="https://github.com/feritozner" target="_blank" rel="noopener noreferrer" class="social-float-card">
+                            <span class="social-icon-frame" aria-hidden="true">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0.3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 0.3z"/></svg>
+                            </span>
+                            <div class="social-card-info">
+                                <div class="social-card-title-row">
+                                    <span class="social-card-name">GitHub</span>
+                                    <span class="social-card-handle mono">@feritozner</span>
+                                </div>
+                                <span class="social-card-desc" data-i18n="ch_github_sub">Repositories &amp; CVE Advisories</span>
+                            </div>
+                            <span class="social-go-badge" aria-hidden="true">&#8599;</span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/ferit-ozner" target="_blank" rel="noopener noreferrer" class="social-float-card">
+                            <span class="social-icon-frame" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            </span>
+                            <div class="social-card-info">
+                                <div class="social-card-title-row">
+                                    <span class="social-card-name">LinkedIn</span>
+                                    <span class="social-card-handle mono">in/ferit-ozner</span>
+                                </div>
+                                <span class="social-card-desc" data-i18n="ch_linkedin_sub">Professional Network</span>
+                            </div>
+                            <span class="social-go-badge" aria-hidden="true">&#8599;</span>
+                        </a>
+
+                        <a href="https://medium.com/@feritozner" target="_blank" rel="noopener noreferrer" class="social-float-card">
+                            <span class="social-icon-frame" aria-hidden="true">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                            </span>
+                            <div class="social-card-info">
+                                <div class="social-card-title-row">
+                                    <span class="social-card-name">Medium</span>
+                                    <span class="social-card-handle mono">@feritozner</span>
+                                </div>
+                                <span class="social-card-desc" data-i18n="ch_medium_sub">Technical Articles &amp; Write-ups</span>
+                            </div>
+                            <span class="social-go-badge" aria-hidden="true">&#8599;</span>
+                        </a>
+
+                        <a href="https://x.com/FeritOzner" target="_blank" rel="noopener noreferrer" class="social-float-card">
+                            <span class="social-icon-frame" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </span>
+                            <div class="social-card-info">
+                                <div class="social-card-title-row">
+                                    <span class="social-card-name">X (Twitter)</span>
+                                    <span class="social-card-handle mono">@FeritOzner</span>
+                                </div>
+                                <span class="social-card-desc" data-i18n="ch_x_sub">Research &amp; Security Updates</span>
+                            </div>
+                            <span class="social-go-badge" aria-hidden="true">&#8599;</span>
+                        </a>
+
+                        <a href="https://www.instagram.com/feritozner" target="_blank" rel="noopener noreferrer" class="social-float-card">
+                            <span class="social-icon-frame" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                            </span>
+                            <div class="social-card-info">
+                                <div class="social-card-title-row">
+                                    <span class="social-card-name">Instagram</span>
+                                    <span class="social-card-handle mono">@feritozner</span>
+                                </div>
+                                <span class="social-card-desc" data-i18n="ch_insta_sub">Personal Profile</span>
+                            </div>
+                            <span class="social-go-badge" aria-hidden="true">&#8599;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 5: GAMES (CORPORATE INTERACTIVE CATALOGUE)
+             ========================================== -->
+        <section id="view-games" class="spa-view" aria-labelledby="games-heading">
+            <div class="arch-block section-intro">
+                <h1 id="games-heading" class="silver-heading page-title" data-i18n="games_title">Games</h1>
+                <p class="section-lead" data-i18n="games_lead">Browser-based interactive games built natively with standard web technologies. Playable directly on desktop and mobile devices without external dependencies.</p>
+            </div>
+
+            <div class="games-catalogue">
+                <article class="game-entry">
+                    <div class="game-entry-main">
+                        <div class="game-icon-frame" aria-hidden="true">
+                            <!-- Original Tactical 3x3 Sector Radar & Reticle Emblem -->
+                            <svg class="game-icon-svg" viewBox="0 0 64 64" fill="none">
+                                <rect x="11" y="11" width="42" height="42" rx="4" stroke="var(--line-subtle)" stroke-width="1"></rect>
+                                <path d="M25 11V53M39 11V53M11 25H53M11 39H53" stroke="var(--line-subtle)" stroke-width="1"></path>
+                                <path d="M11 16V12.5A1.5 1.5 0 0 1 12.5 11H16M48 11H51.5A1.5 1.5 0 0 1 53 12.5V16M11 48V51.5A1.5 1.5 0 0 0 12.5 53H16M48 53H51.5A1.5 1.5 0 0 0 53 51.5V48" stroke="var(--text-muted)" stroke-width="1.2" stroke-linecap="round"></path>
+                                <path d="M32 32L32 14.5A17.5 17.5 0 0 1 47.16 23.25Z" fill="var(--game-brass-soft)"></path>
+                                <line x1="32" y1="32" x2="47.16" y2="23.25" stroke="var(--game-brass)" stroke-width="1.15" stroke-linecap="round" opacity="0.85"></line>
+                                <circle cx="32" cy="32" r="17.5" stroke="var(--text-silver)" stroke-width="1.55"></circle>
+                                <circle cx="32" cy="32" r="9" stroke="var(--line-strong)" stroke-width="1.1" stroke-dasharray="2.6 2.4"></circle>
+                                <path d="M32 10.5V18.5M32 45.5V53.5M10.5 32H18.5M45.5 32H53.5" stroke="var(--text-primary)" stroke-width="1.75" stroke-linecap="round"></path>
+                                <circle cx="32" cy="32" r="2.2" fill="var(--game-brass)"></circle>
+                                <circle cx="39.5" cy="22.8" r="1.65" fill="var(--game-brass)"></circle>
+                            </svg>
+                        </div>
+                        <div class="game-entry-body">
+                            <div class="game-entry-header">
+                                <span class="mono-index">01</span>
+                                <span class="tag-subtle" data-i18n="game_s36_genre">First-Person Shooter</span>
+                            </div>
+                            <h2 class="silver-heading game-entry-title">Sector 36</h2>
+                            <p class="game-entry-desc" data-i18n="game_s36_desc">
+                                Classic wave-based first-person shooter set in a 36×36 multi-room map. Features three standard weapon classes, health and ammunition pickups, and real-time minimap navigation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="game-entry-side">
+                        <dl class="game-spec-grid">
+                            <div class="game-spec-item">
+                                <dt class="mono" data-i18n="game_lbl_platform">PLATFORM</dt>
+                                <dd data-i18n="game_val_platform">Desktop &amp; Mobile Web</dd>
+                            </div>
+                            <div class="game-spec-item">
+                                <dt class="mono" data-i18n="game_lbl_input">CONTROLS</dt>
+                                <dd data-i18n="game_val_input">WASD + Mouse / Touch</dd>
+                            </div>
+                            <div class="game-spec-item">
+                                <dt class="mono" data-i18n="game_lbl_map">MAP SCALE</dt>
+                                <dd class="mono">36 × 36 (9 Rooms)</dd>
+                            </div>
+                        </dl>
+
+                        <div class="game-entry-cta">
+                            <a href="games/sector-36/index.html" class="btn-primary">
+                                <span data-i18n="game_play_btn">Launch</span>
+                                <span>&#8599;</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-entry">
+                    <div class="game-entry-main">
+                        <div class="game-icon-frame" aria-hidden="true">
+                            <!-- Original Geometric 8-Ball, Cue Tip & Trajectory Vector Emblem -->
+                            <svg class="game-icon-svg" viewBox="0 0 64 64" fill="none">
+                                <rect x="10.5" y="10.5" width="43" height="43" rx="5" fill="var(--game-emerald-soft)" fill-opacity="0.32" stroke="var(--line-subtle)" stroke-width="1"></rect>
+                                <circle cx="49" cy="15" r="3.5" fill="var(--bg-surface)" stroke="var(--game-emerald)" stroke-width="1.25"></circle>
+                                <circle cx="49" cy="15" r="1.35" fill="var(--game-emerald)"></circle>
+                                <line x1="41.5" y1="21.8" x2="45.8" y2="17.9" stroke="var(--game-emerald)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.2 2.5"></line>
+                                <line x1="10.8" y1="50.1" x2="18.6" y2="43.0" stroke="var(--text-silver)" stroke-width="2.3" stroke-linecap="round"></line>
+                                <line x1="17.1" y1="44.3" x2="18.7" y2="42.9" stroke="var(--game-brass)" stroke-width="2.3" stroke-linecap="round"></line>
+                                <circle cx="30.5" cy="32" r="12.5" fill="var(--game-ball-fill)" stroke="var(--text-primary)" stroke-width="1.6"></circle>
+                                <path d="M21.8 27.2A9.6 9.6 0 0 1 28.2 22.6" stroke="rgba(255,255,255,0.3)" stroke-width="1.3" stroke-linecap="round"></path>
+                                <circle cx="31.2" cy="31.3" r="5.8" fill="var(--game-ball-badge)"></circle>
+                                <circle cx="31.2" cy="29.65" r="1.6" stroke="var(--game-ball-num)" stroke-width="1.38"></circle>
+                                <circle cx="31.2" cy="32.95" r="1.82" stroke="var(--game-ball-num)" stroke-width="1.38"></circle>
+                            </svg>
+                        </div>
+                        <div class="game-entry-body">
+                            <div class="game-entry-header">
+                                <span class="mono-index">02</span>
+                                <span class="tag-subtle" data-i18n="game_pool_genre">Sports &amp; Tabletop</span>
+                            </div>
+                            <h2 class="silver-heading game-entry-title" data-i18n="game_pool_title">8-Ball Billiards</h2>
+                            <p class="game-entry-desc" data-i18n="game_pool_desc">
+                                Single-player 8-ball pool featuring both AI opponent matches and solo table-clear mode. Includes optional trajectory aim assist, cue-ball spin control, and adaptive horizontal desktop / vertical mobile table orientation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="game-entry-side">
+                        <dl class="game-spec-grid">
+                            <div class="game-spec-item">
+                                <dt class="mono" data-i18n="game_lbl_platform">PLATFORM</dt>
+                                <dd data-i18n="game_val_pool_plat">Desktop (H) &amp; Mobile (V)</dd>
+                            </div>
+                            <div class="game-spec-item">
+                                <dt class="mono" data-i18n="game_lbl_modes">MODES</dt>
+                                <dd data-i18n="game_val_pool_modes">8-Ball vs AI · Solo</dd>
+                            </div>
+                            <div class="game-spec-item">
+                                <dt class="mono" data-i18n="game_lbl_assist">AIM ASSIST</dt>
+                                <dd data-i18n="game_val_pool_assist">Toggleable (On / Off)</dd>
+                            </div>
+                        </dl>
+
+                        <div class="game-entry-cta">
+                            <a href="games/billiards/index.html" class="btn-primary">
+                                <span data-i18n="game_play_btn">Launch</span>
+                                <span>&#8599;</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-entry">
+                    <div class="game-entry-main">
+                        <div class="game-icon-frame" aria-hidden="true">
+                            <!-- Original 2.5D Isometric Bastion Keep & Defense Range Emblem -->
+                            <svg class="game-icon-svg" viewBox="0 0 64 64" fill="none">
+                                <polygon points="32,30 54,41 32,52 10,41" fill="var(--game-indigo-soft)" stroke="var(--game-indigo)" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="2.6 2.4"></polygon>
+                                <path d="M21 35.5L43 46.5M43 35.5L21 46.5" stroke="var(--line-subtle)" stroke-width="1"></path>
+                                <path d="M20.5 32.5L32 38.25V46.75L20.5 41Z" fill="var(--game-iso-left)" stroke="var(--text-silver)" stroke-width="1.45" stroke-linejoin="round"></path>
+                                <path d="M32 38.25L43.5 32.5V41L32 46.75Z" fill="var(--game-iso-right)" stroke="var(--text-silver)" stroke-width="1.45" stroke-linejoin="round"></path>
+                                <path d="M32 26.75L43.5 32.5L32 38.25L20.5 32.5Z" fill="var(--game-iso-top)" stroke="var(--text-silver)" stroke-width="1.4" stroke-linejoin="round"></path>
+                                <line x1="26.2" y1="43.8" x2="26.2" y2="39.6" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"></line>
+                                <path d="M25 22L32 25.5V36L25 32.5Z" fill="var(--game-iso-left)" stroke="var(--text-primary)" stroke-width="1.5" stroke-linejoin="round"></path>
+                                <path d="M32 25.5L39 22V32.5L32 36Z" fill="var(--game-iso-right)" stroke="var(--text-primary)" stroke-width="1.5" stroke-linejoin="round"></path>
+                                <path d="M32 18.5L39 22L32 25.5L25 22Z" fill="var(--game-iso-top)" stroke="var(--text-primary)" stroke-width="1.5" stroke-linejoin="round"></path>
+                                <line x1="32" y1="21.5" x2="32" y2="14.5" stroke="var(--game-brass)" stroke-width="1.6" stroke-linecap="round"></line>
+                                <circle cx="32" cy="13.8" r="2.1" fill="var(--game-brass)"></circle>
+                                <circle cx="15.5" cy="43.75" r="1.6" fill="var(--game-brass)"></circle>
+                            </svg>
+                        </div>
+                        <div class="game-entry-body">
+                            <div class="game-entry-header">
+                                <span class="mono-index">03</span>
+                                <span class="tag-subtle" data-i18n="game_td_genre">Strategy · Tower Defense</span>
+                            </div>
+                            <h2 class="silver-heading game-entry-title">Bastion TD</h2>
+                            <p class="game-entry-desc" data-i18n="game_td_desc">
+                                Isometric pixel-art tower defense on a huge, freshly generated random map every game. Pan around, send workers to forests, mines and fishing ponds to multiply your income, and defend the central keep against waves on 2–3 winding roads with merging card towers and one-shot air and ground support.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="game-entry-side">
+                        <dl class="game-spec-grid">
+                            <div class="game-spec-item">
+                                <dt class="mono" data-i18n="game_lbl_platform">PLATFORM</dt>
+                                <dd data-i18n="game_val_platform">Desktop &amp; Mobile Web</dd>
+                            </div>
+                            <div class="game-spec-item">
+                                <dt class="mono" data-i18n="game_lbl_view">VIEW</dt>
+                                <dd data-i18n="game_val_td_view">2.5D Isometric Pixel Art</dd>
+                            </div>
+                            <div class="game-spec-item">
+                                <dt class="mono" data-i18n="game_lbl_modes">MODES</dt>
+                                <dd data-i18n="game_val_td_modes">Random Maps · Endless Waves</dd>
+                            </div>
+                        </dl>
+
+                        <div class="game-entry-cta">
+                            <a href="games/bastion-td/index.html" class="btn-primary">
+                                <span data-i18n="game_play_btn">Launch</span>
+                                <span>&#8599;</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>&copy; 2026 Ferit Özner</span>
+            <span class="footer-cipher mono">aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj16b1JydlVPeENTOA==</span>
+        </div>
+    </footer>
+
+    <!-- Zero-dependency Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="Project Screenshot Preview">
+        <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
+        <div class="lightbox-dialog">
+            <div class="lightbox-bar">
+                <span id="lightbox-caption" class="mono"></span>
+                <div class="lightbox-actions">
+                    <div id="lightbox-nav" class="slide-controls">
+                        <button type="button" class="slide-btn" onclick="stepLightboxSlide(-1)" aria-label="Previous screenshot">&lsaquo;</button>
+                        <span id="lightbox-count" class="slide-count mono">1 / 1</span>
+                        <button type="button" class="slide-btn" onclick="stepLightboxSlide(1)" aria-label="Next screenshot">&rsaquo;</button>
+                    </div>
+                    <button type="button" class="btn-ghost btn-xs" onclick="closeLightbox()">ESC / &times;</button>
+                </div>
+            </div>
+            <div id="lightbox-body" class="lightbox-body"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
 </body>
 </html>

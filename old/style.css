@@ -180,6 +180,34 @@ body {
     background: var(--btn-hover);
 }
 
+.return-new-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--header-bg);
+    color: var(--header-text);
+    border-color: var(--header-bg);
+}
+
+.return-new-btn:hover {
+    opacity: 0.9;
+    background: var(--text-main);
+    color: var(--main-bg);
+}
+
+[data-theme="vice-city"] .return-new-btn {
+    background: rgba(0, 255, 255, 0.2);
+    color: #00ffff;
+    border: 1px solid #00ffff;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+[data-theme="vice-city"] .return-new-btn:hover {
+    background: #00ffff;
+    color: #000000;
+}
+
 /* Mobile Menu Optimization */
 @media (max-width: 768px) {
     .hamburger {

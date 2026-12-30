@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /old/pages/
+
+Sitemap: https://feritozner.github.io/sitemap.xml

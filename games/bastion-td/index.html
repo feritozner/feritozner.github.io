@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Bastion TD — Isometric 2.5D pixel-art tower defense game with procedural maps built by Ferit Özner (Ferit Ozner / feritozner).">
+    <meta name="author" content="Ferit Özner">
+    <meta name="robots" content="index, follow">
+    <title>Bastion TD — Ferit Özner</title>
+    <link rel="canonical" href="https://feritozner.github.io/games/bastion-td/">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="t-header">
+        <div class="t-header-left">
+            <a href="../../index.html?return=1#games" class="t-brand" aria-label="Back to Games">
+                <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M23.8 10.2 A 10.5 10.5 0 1 1 8.2 10.2" stroke="#cbd5e1" stroke-width="2.35" stroke-linecap="round"></path>
+                    <circle cx="12.5" cy="6.4" r="1.85" fill="#cbd5e1"></circle>
+                    <circle cx="19.5" cy="6.4" r="1.85" fill="#94a3b8"></circle>
+                    <path d="M13.6 13.2 H19.2 M13.6 13.2 V21.2 M13.6 17 H17.8" stroke="#f1f5f9" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="t-brand-text">Ferit Özner</span>
+            </a>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-badge mono">BASTION TD</span>
+        </div>
+
+        <div class="t-header-right">
+            <button type="button" id="btn-pause" class="t-btn mono" data-i18n="btn_pause">Pause</button>
+            <button type="button" id="btn-speed" class="t-btn mono">x1</button>
+            <button type="button" id="btn-sfx" class="t-btn mono">SFX: ON</button>
+            <button type="button" id="btn-kill" class="t-btn mono">KILL SFX: ON</button>
+            <button type="button" id="btn-newmap" class="t-btn mono" data-i18n="btn_newmap">New Map</button>
+            <div class="t-seg mono" role="group" aria-label="Language">
+                <button type="button" class="t-lang-btn active" data-lang="en">EN</button>
+                <button type="button" class="t-lang-btn" data-lang="tr">TR</button>
+            </div>
+            <a href="../../index.html?return=1#games" class="t-back">
+                <span>&larr;</span>
+                <span class="t-back-label" data-i18n="btn_back">Games</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="t-hud" aria-label="Status">
+        <div class="chip">
+            <span class="chip-lbl mono" data-i18n="lbl_wave">WAVE</span>
+            <strong id="hud-wave" class="mono">0</strong>
+        </div>
+        <div class="chip chip-keep">
+            <span class="chip-lbl mono" data-i18n="lbl_keep">KEEP</span>
+            <div class="keep-bar"><i id="hud-keep-bar"></i></div>
+            <strong id="hud-keep" class="mono">100</strong>
+        </div>
+        <div class="chip">
+            <span class="chip-lbl mono" data-i18n="lbl_coins">COINS</span>
+            <strong id="hud-coins" class="mono coin-val">0</strong>
+            <small id="hud-income" class="mono">+4/s</small>
+        </div>
+        <div class="chip">
+            <span class="chip-lbl mono" data-i18n="lbl_next">NEXT</span>
+            <strong id="hud-next" class="mono">0</strong>
+            <button type="button" id="btn-send" class="t-btn t-btn-small mono" data-i18n="btn_send">Send Now</button>
+        </div>
+        <div class="chip">
+            <span class="chip-lbl mono" data-i18n="lbl_workers">WORKERS</span>
+            <strong id="hud-workers" class="mono">0</strong>
+        </div>
+        <div class="chip chip-kills">
+            <span class="chip-lbl mono" data-i18n="lbl_kills">KILLS</span>
+            <strong id="hud-kills" class="mono">0</strong>
+        </div>
+    </section>
+
+    <main id="t-stage" class="t-stage">
+        <div class="t-wrap">
+            <canvas id="td-canvas" width="480" height="300"></canvas>
+
+            <canvas id="minimap" class="minimap" aria-label="Minimap"></canvas>
+            <div class="zoom-ctl">
+                <button type="button" id="zoom-in" class="t-btn mono" aria-label="Zoom in">+</button>
+                <button type="button" id="zoom-out" class="t-btn mono" aria-label="Zoom out">&minus;</button>
+            </div>
+
+            <div id="tower-panel" class="tower-panel" hidden>
+                <div class="tp-top">
+                    <strong id="tp-name">Gunner Turret</strong>
+                    <button type="button" id="tp-close" class="tp-x" aria-label="Close">&times;</button>
+                </div>
+                <div class="tp-lv mono" id="tp-lv">Lv 1</div>
+                <div class="tp-tip" data-i18n="tp_tip">Drag onto another tower to merge.</div>
+                <button type="button" id="tp-sell" class="t-btn mono">Sell +0</button>
+            </div>
+
+            <div id="ov" class="ov">
+                <div class="ov-card">
+                    <div class="ov-tag mono">ISOMETRIC TOWER DEFENSE</div>
+                    <h1 id="ov-title" class="ov-title">BASTION TD</h1>
+                    <p id="ov-desc" class="ov-desc"></p>
+                    <div id="ov-stats" class="ov-stats mono" hidden>
+                        <div><span data-i18n="lbl_wave">WAVE</span><strong id="ov-wave">0</strong></div>
+                        <div><span data-i18n="lbl_kills">KILLS</span><strong id="ov-kills">0</strong></div>
+                        <div><span data-i18n="lbl_best">BEST</span><strong id="ov-best">0</strong></div>
+                    </div>
+                    <div class="ov-actions">
+                        <button type="button" id="ov-btn" class="t-btn-primary"><span id="ov-btn-lbl">Start Defense</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="hint-line" class="hint-line mono"></div>
+    </main>
+
+    <footer id="card-bar" class="t-cards" aria-label="Cards"></footer>
+
+    <div id="drag-ghost" class="drag-ghost" hidden><canvas id="ghost-canvas" width="32" height="32"></canvas></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

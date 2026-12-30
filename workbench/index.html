@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AppSec Workbench by Ferit Özner (Ferit Ozner / feritozner): Multi-Version CVSS v2/v3.1/v4.0 Calculator, Google Dorker, Application Pentest Methodology, and Browser-Cached Asset Inventory.">
+    <meta name="author" content="Ferit Özner">
+    <meta name="robots" content="index, follow">
+    <title>AppSec Workbench — Ferit Özner (Ferit Ozner)</title>
+    <link rel="canonical" href="https://feritozner.github.io/workbench/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AppSec Workbench — Ferit Özner">
+    <meta property="og:description" content="Multi-Version CVSS Calculator, Google Dorker, Application Pentest Methodology &amp; Local Inventory by Ferit Özner (@feritozner).">
+    <meta property="og:url" content="https://feritozner.github.io/workbench/">
+    <meta property="og:image" content="https://feritozner.github.io/assets/pp.jpg">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <script>
+        (function () {
+            var t = localStorage.getItem('fo_theme');
+            document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Subtle Matte Ambient Backlight -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Top Solid Opaque Header -->
+    <header class="wb-header">
+        <div class="wb-header-inner">
+            <div class="wb-brand-group">
+                <a href="../index.html?return=1" class="wb-brand" aria-label="Ferit Özner Portfolio">
+                    <svg class="brand-mark" width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <path class="bm-arc" d="M23.8 10.2 A 10.5 10.5 0 1 1 8.2 10.2" stroke-width="2.35" stroke-linecap="round"></path>
+                        <circle class="bm-dot-a" cx="12.5" cy="6.4" r="1.85"></circle>
+                        <circle class="bm-dot-b" cx="19.5" cy="6.4" r="1.85"></circle>
+                        <path class="bm-glyph" d="M13.6 13.2 H19.2 M13.6 13.2 V21.2 M13.6 17 H17.8" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span class="wb-brand-name">Ferit Özner</span>
+                </a>
+                <span class="wb-slash" aria-hidden="true">/</span>
+                <span class="wb-suite-badge">AppSec Workbench</span>
+            </div>
+
+            <!-- 4-Module Switcher Dock -->
+            <nav class="wb-dock" aria-label="Workbench Modules">
+                <button type="button" class="wb-dock-btn active" data-mod="cvss" onclick="switchModule('cvss')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20v-6M6 20V10M18 20V4"></path>
+                    </svg>
+                    <span data-i18n="tab_cvss">CVSS Calculator</span>
+                </button>
+                <button type="button" class="wb-dock-btn" data-mod="dork" onclick="switchModule('dork')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.35" y2="16.35"></line>
+                    </svg>
+                    <span data-i18n="tab_dork">Google Dorker</span>
+                </button>
+                <button type="button" class="wb-dock-btn" data-mod="map" onclick="switchModule('map')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                        <line x1="8" y1="2" x2="8" y2="18"></line>
+                        <line x1="16" y1="6" x2="16" y2="22"></line>
+                    </svg>
+                    <span data-i18n="tab_map">Methodology Map</span>
+                </button>
+                <button type="button" class="wb-dock-btn" data-mod="inv" onclick="switchModule('inv')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 8v13H3V8"></path>
+                        <path d="M1 3h22v5H1z"></path>
+                        <path d="M10 12h4"></path>
+                    </svg>
+                    <span data-i18n="tab_inv">Inventory</span>
+                    <span id="wb-inv-count" class="wb-dock-count mono" hidden>0</span>
+                </button>
+            </nav>
+
+            <div class="wb-actions">
+                <button type="button" id="theme-toggle-btn" class="theme-btn" onclick="toggleWbTheme()" aria-label="Toggle color theme" title="Toggle Light / Dark Theme">
+                    <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn active" data-lang="en" onclick="setWbLanguage('en')">EN</button>
+                    <button type="button" class="lang-btn" data-lang="tr" onclick="setWbLanguage('tr')">TR</button>
+                </div>
+                <a href="../index.html?return=1" class="btn-ghost btn-sm">
+                    <span>&larr;</span>
+                    <span data-i18n="btn_return">Portfolio</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workbench Architectural Shell -->
+    <main class="wb-shell">
+
+        <!-- ==================================================================
+             MODULE 1: MULTI-VERSION CVSS CALCULATOR (v4.0 · v3.1 · v3.0 · v2.0)
+             ================================================================== -->
+        <section id="mod-cvss" class="wb-module active" aria-labelledby="cvss-title">
+            <div class="module-control-strip">
+                <div class="module-top-row">
+                    <div>
+                        <h1 id="cvss-title" class="silver-heading wb-title" data-i18n="cvss_heading">CVSS Calculator</h1>
+                        <p class="wb-subtitle" data-i18n="cvss_sub">Standardized vulnerability scoring across CVSS v4.0, v3.1, v3.0, and v2.0 with vector breakdown.</p>
+                    </div>
+
+                    <!-- Version Selector (Stays above charts on mobile) -->
+                    <div class="ver-pills" role="tablist" aria-label="CVSS Version">
+                        <button type="button" class="ver-pill" data-ver="4.0" onclick="setCvssVersion('4.0')">
+                            <span class="mono">v4.0</span>
+                        </button>
+                        <button type="button" class="ver-pill active" data-ver="3.1" onclick="setCvssVersion('3.1')">
+                            <span class="mono">v3.1</span>
+                        </button>
+                        <button type="button" class="ver-pill" data-ver="3.0" onclick="setCvssVersion('3.0')">
+                            <span class="mono">v3.0</span>
+                        </button>
+                        <button type="button" class="ver-pill" data-ver="2.0" onclick="setCvssVersion('2.0')">
+                            <span class="mono">v2.0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Two-Column CVSS Layout (On mobile: charts stay on screen, metrics open via bottom-right FAB modal) -->
+            <div class="studio-split-grid cvss-grid">
+                <!-- Left on Desktop / Modal Sheet on Mobile -->
+                <div id="cvss-metrics-modal" class="cvss-metrics-shell" aria-label="CVSS Metrics">
+                    <div class="cvss-modal-backdrop" onclick="closeCvssMobileModal()" aria-hidden="true"></div>
+                    <div class="cvss-modal-sheet">
+                        <div class="modal-sheet-grabber" aria-hidden="true"></div>
+                        <div class="cvss-modal-head">
+                            <div class="cvss-modal-title-wrap">
+                                <span class="cvss-modal-title" data-i18n="modal_metrics_title">CVSS Metrics</span>
+                                <span id="cvss-modal-live-pill" class="cvss-modal-score mono">9.8 CRITICAL</span>
+                            </div>
+                            <button type="button" class="cvss-modal-x" onclick="closeCvssMobileModal()" aria-label="Close">&times;</button>
+                        </div>
+
+                        <div id="cvss-metrics-container" class="metrics-pane cvss-metrics-body"></div>
+
+                        <div class="cvss-modal-foot">
+                            <button type="button" class="btn-ghost btn-sm" onclick="resetCvssMetrics()">
+                                <span data-i18n="btn_reset">Reset</span>
+                            </button>
+                            <button type="button" class="btn-primary btn-sm" onclick="closeCvssMobileModal()">
+                                <span data-i18n="btn_close">Close</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right on Desktop / Primary Visible Screen on Mobile -->
+                <aside class="telemetry-pane cvss-charts-pane">
+                    <div class="telemetry-sticky">
+                        <!-- Dual SVG Charts Card: Score Gauge + 6-Axis Radar -->
+                        <div class="charts-duo-card cvss-duo-card">
+                            <div class="chart-cell">
+                                <div class="chart-label mono" data-i18n="chart_gauge_title">SEVERITY SCORE</div>
+                                <div id="cvss-gauge-svg" class="svg-chart-stage"></div>
+                            </div>
+
+                            <div class="chart-cell">
+                                <div class="chart-label mono" data-i18n="chart_radar_title">VECTOR PROFILE</div>
+                                <div id="cvss-radar-svg" class="svg-chart-stage"></div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Score Horizontal Bars -->
+                        <div class="subscores-card">
+                            <div class="chart-label mono" data-i18n="chart_breakdown_title">SCORE BREAKDOWN</div>
+                            <div id="cvss-subscores" class="subscores-list"></div>
+                        </div>
+
+                        <!-- Bidirectional Vector String & Export Card -->
+                        <div class="vector-card">
+                            <div class="vector-header">
+                                <span class="chart-label mono" data-i18n="vector_label">VECTOR STRING</span>
+                                <span id="vector-parse-status" class="parse-status mono"></span>
+                            </div>
+                            <div class="vector-input-row">
+                                <input type="text" id="cvss-vector-input" class="vector-input mono" spellcheck="false" aria-label="CVSS Vector String">
+                                <button type="button" class="btn-ghost btn-xs" onclick="applyVectorInput()" data-i18n="btn_parse">Apply</button>
+                            </div>
+                            <div class="vector-btn-row">
+                                <button type="button" class="btn-primary btn-sm" onclick="copyCvssVector()" id="btn-copy-vec">
+                                    <span data-i18n="btn_copy_vec">Copy Vector</span>
+                                </button>
+                                <button type="button" class="btn-ghost btn-sm" onclick="copyCvssMarkdown()" id="btn-copy-md">
+                                    <span data-i18n="btn_copy_md">Copy Markdown</span>
+                                </button>
+                                <button type="button" class="btn-ghost btn-sm" onclick="resetCvssMetrics()">
+                                    <span data-i18n="btn_reset">Reset</span>
+                                </button>
+                            </div>
+
+                            <!-- Save Calculation to Browser Inventory -->
+                            <div class="inv-save-strip">
+                                <div class="vector-header inv-save-header">
+                                    <span class="chart-label mono" data-i18n="inv_save_label">SAVE TO INVENTORY</span>
+                                    <span id="cvss-save-status" class="parse-status mono"></span>
+                                </div>
+                                <div class="inv-save-row">
+                                    <input type="text" id="cvss-save-name" class="dork-input inv-save-input" maxlength="90" spellcheck="false" data-i18n-ph="cvss_save_ph" placeholder="Calculation name (e.g. Auth Bypass API)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCvssToInventory();}">
+                                    <button type="button" class="btn-primary btn-sm inv-save-btn" onclick="saveCvssToInventory()">
+                                        <span data-i18n="btn_save_inv">Save</span>
+                                    </button>
+                                </div>
+                                <p class="inv-plaintext-hint" data-i18n="inv_plaintext_short">Stored as unencrypted plaintext in local browser storage — do not enter secrets or confidential data.</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Mobile Bottom-Right Circular Floating Action Button (FAB) to Open CVSS Metrics -->
+            <button type="button" id="cvss-fab-btn" class="cvss-fab-btn" onclick="openCvssMobileModal()" aria-label="Configure CVSS Metrics">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                    <line x1="1" y1="14" x2="7" y2="14"></line>
+                    <line x1="9" y1="8" x2="15" y2="8"></line>
+                    <line x1="17" y1="16" x2="23" y2="16"></line>
+                </svg>
+            </button>
+        </section>
+
+        <!-- ==================================================================
+             MODULE 2: GOOGLE DORKER (OSINT & RECON QUERY BUILDER)
+             ================================================================== -->
+        <section id="mod-dork" class="wb-module" aria-labelledby="dork-title">
+            <div class="module-control-strip">
+                <div class="module-top-row">
+                    <div>
+                        <h1 id="dork-title" class="silver-heading wb-title" data-i18n="dork_heading">Google Dorker</h1>
+                        <p class="wb-subtitle" data-i18n="dork_sub">Compose targeted Google search queries using scope filters, search operators, and file extensions, then launch directly in a new tab.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="studio-split-grid dork-grid-layout">
+                <!-- Left: Target, Operators & Extension Selectors -->
+                <div class="metrics-pane">
+                    <!-- 1. Target Scope & Keywords -->
+                    <div class="metric-section-card">
+                        <div class="metric-sec-head" style="cursor:default;">
+                            <span class="metric-sec-title" data-i18n="dsec_target">Target &amp; Keywords</span>
+                        </div>
+                        <div class="metric-sec-body">
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dork-domain" class="metric-name" data-i18n="dlbl_domain">Target Domain</label>
+                                    <span class="metric-abbr">site:</span>
+                                </div>
+                                <input type="text" id="dork-domain" class="dork-input mono" placeholder="example.com" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dork-keywords" class="metric-name" data-i18n="dlbl_keywords">Keywords (comma-separated)</label>
+                                    <div class="kw-mode-group" role="group" aria-label="Keyword Join Mode">
+                                        <button type="button" class="kw-mode-btn active" data-kwmode="OR" onclick="setDorkKwMode('OR')">OR</button>
+                                        <button type="button" class="kw-mode-btn" data-kwmode="AND" onclick="setDorkKwMode('AND')">AND</button>
+                                    </div>
+                                </div>
+                                <input type="text" id="dork-keywords" class="dork-input" placeholder="admin, login, password, api_key" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+
+                            <div class="metric-group span-full">
+                                <div class="metric-label-row">
+                                    <span class="metric-name" data-i18n="dlbl_scope_opts">Scope Options</span>
+                                </div>
+                                <div class="metric-options dork-toggle-strip">
+                                    <button type="button" id="dopt-subonly" class="metric-opt" onclick="toggleDorkScopeOpt('subOnly')" data-i18n="dopt_subonly">Subdomains Only (*.domain)</button>
+                                    <button type="button" id="dopt-nowww" class="metric-opt" onclick="toggleDorkScopeOpt('noWww')" data-i18n="dopt_nowww">Exclude www (-site:www)</button>
+                                    <button type="button" id="dopt-exactkw" class="metric-opt" onclick="toggleDorkScopeOpt('exactKw')" data-i18n="dopt_exact">Quote Keywords ("...")</button>
+                                    <button type="button" id="dopt-http" class="metric-opt" onclick="toggleDorkScopeOpt('nonHttps')" data-i18n="dopt_http">HTTP Only (-inurl:https)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Search Operators -->
+                    <div class="metric-section-card">
+                        <div class="metric-sec-head" style="cursor:default;">
+                            <span class="metric-sec-title" data-i18n="dsec_operators">Search Operators</span>
+                        </div>
+                        <div class="metric-sec-body">
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-inurl" class="metric-name" data-i18n="dop_inurl">URL Contains</label>
+                                    <span class="metric-abbr">inurl:</span>
+                                </div>
+                                <input type="text" id="dop-inurl" class="dork-input mono" placeholder="admin, /api/v1, config" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-intitle" class="metric-name" data-i18n="dop_intitle">Title Contains</label>
+                                    <span class="metric-abbr">intitle:</span>
+                                </div>
+                                <input type="text" id="dop-intitle" class="dork-input mono" placeholder="index of, dashboard, login" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-intext" class="metric-name" data-i18n="dop_intext">Page Text Contains</label>
+                                    <span class="metric-abbr">intext:</span>
+                                </div>
+                                <input type="text" id="dop-intext" class="dork-input mono" placeholder="DB_PASSWORD, confidential" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-exclude" class="metric-name" data-i18n="dop_exclude">Exclude Terms</label>
+                                    <span class="metric-abbr">-term</span>
+                                </div>
+                                <input type="text" id="dop-exclude" class="dork-input mono" placeholder="blog, docs, support" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-after" class="metric-name" data-i18n="dop_after">Published After</label>
+                                    <span class="metric-abbr">after:</span>
+                                </div>
+                                <input type="text" id="dop-after" class="dork-input mono" placeholder="2025-01-01" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-before" class="metric-name" data-i18n="dop_before">Published Before</label>
+                                    <span class="metric-abbr">before:</span>
+                                </div>
+                                <input type="text" id="dop-before" class="dork-input mono" placeholder="2026-12-31" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+                        </div>
+
+                        <!-- Collapsible Extra Operators (allinurl, allintitle, allintext, numrange, cache, related) -->
+                        <button type="button" id="dork-adv-head" class="metric-sec-head dork-sub-head is-collapsed" onclick="toggleDorkExtraOps()">
+                            <span class="metric-sec-title" data-i18n="dsec_extra_ops">Extended Operators (allin*, cache, related, numrange)</span>
+                            <span id="dork-adv-sign" class="mono sec-toggle-sign">+</span>
+                        </button>
+                        <div id="dork-adv-body" class="metric-sec-body" hidden>
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-allinurl" class="metric-name">ALLINURL</label>
+                                    <span class="metric-abbr">allinurl:</span>
+                                </div>
+                                <input type="text" id="dop-allinurl" class="dork-input mono" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-allintitle" class="metric-name">ALLINTITLE</label>
+                                    <span class="metric-abbr">allintitle:</span>
+                                </div>
+                                <input type="text" id="dop-allintitle" class="dork-input mono" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-allintext" class="metric-name">ALLINTEXT</label>
+                                    <span class="metric-abbr">allintext:</span>
+                                </div>
+                                <input type="text" id="dop-allintext" class="dork-input mono" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-numrange" class="metric-name">NUMRANGE</label>
+                                    <span class="metric-abbr">..</span>
+                                </div>
+                                <input type="text" id="dop-numrange" class="dork-input mono" placeholder="100..999" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-cache" class="metric-name">CACHE</label>
+                                    <span class="metric-abbr">cache:</span>
+                                </div>
+                                <input type="text" id="dop-cache" class="dork-input mono" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+                            <div class="metric-group">
+                                <div class="metric-label-row">
+                                    <label for="dop-related" class="metric-name">RELATED</label>
+                                    <span class="metric-abbr">related:</span>
+                                </div>
+                                <input type="text" id="dop-related" class="dork-input mono" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. File Extensions (filetype:) -->
+                    <div class="metric-section-card">
+                        <div class="metric-sec-head" style="cursor:default;">
+                            <span class="metric-sec-title">
+                                <span data-i18n="dsec_extensions">File Extensions</span>
+                                <span class="metric-sec-badge">filetype:</span>
+                            </span>
+                            <button type="button" class="link-clear-mini mono" onclick="clearDorkExtensions()" data-i18n="btn_clear_ext">Clear</button>
+                        </div>
+                        <div class="metric-sec-body">
+                            <div id="dork-ext-chips" class="dork-ext-grid span-full"></div>
+                            <div class="metric-group span-full">
+                                <div class="metric-label-row">
+                                    <label for="dork-ext-custom" class="metric-name" data-i18n="dlbl_custom_ext">Custom Extensions (comma-separated)</label>
+                                    <span class="metric-abbr">ext</span>
+                                </div>
+                                <input type="text" id="dork-ext-custom" class="dork-input mono" placeholder="pem, key, php, aspx" spellcheck="false" oninput="onDorkFieldChange()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Live Compiled Dork Query, 1-Click Launch & Quick Recon Templates -->
+                <aside class="telemetry-pane">
+                    <div class="telemetry-sticky">
+                        <!-- Live Query & Launch Card -->
+                        <div class="vector-card dork-launch-card">
+                            <div class="vector-header">
+                                <span class="chart-label mono" data-i18n="dork_query_label">COMPILED GOOGLE DORK</span>
+                                <span id="dork-filter-count" class="metric-sec-badge mono">0 filters</span>
+                            </div>
+
+                            <textarea id="dork-query-preview" class="dork-query-box mono" rows="4" spellcheck="false" aria-label="Compiled Google Dork Query" placeholder="site:example.com (filetype:env OR filetype:log)"></textarea>
+
+                            <div class="dork-primary-action">
+                                <button type="button" class="btn-primary dork-open-btn" onclick="launchGoogleDork()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                    <span data-i18n="dork_open_btn">Open in Google</span>
+                                    <span aria-hidden="true">&#8599;</span>
+                                </button>
+                            </div>
+
+                            <div class="vector-btn-row">
+                                <button type="button" class="btn-ghost btn-sm" onclick="copyDorkQuery()" id="btn-copy-dork">
+                                    <span data-i18n="dork_copy_btn">Copy Query</span>
+                                </button>
+                                <button type="button" class="btn-ghost btn-sm" onclick="resetDorkBuilder()">
+                                    <span data-i18n="btn_reset">Reset</span>
+                                </button>
+                            </div>
+
+                            <!-- Save Dork Query to Browser Inventory -->
+                            <div class="inv-save-strip">
+                                <div class="vector-header inv-save-header">
+                                    <span class="chart-label mono" data-i18n="inv_save_label">SAVE TO INVENTORY</span>
+                                    <span id="dork-save-status" class="parse-status mono"></span>
+                                </div>
+                                <div class="inv-save-row">
+                                    <input type="text" id="dork-save-name" class="dork-input inv-save-input" maxlength="90" spellcheck="false" data-i18n-ph="dork_save_ph" placeholder="Query name (e.g. Prod .env Recon)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveDorkToInventory();}">
+                                    <button type="button" class="btn-primary btn-sm inv-save-btn" onclick="saveDorkToInventory()">
+                                        <span data-i18n="btn_save_inv">Save</span>
+                                    </button>
+                                </div>
+                                <p class="inv-plaintext-hint" data-i18n="inv_plaintext_short">Stored as unencrypted plaintext in local browser storage — do not enter secrets or confidential data.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ready-to-Use Recon Templates -->
+                        <div class="subscores-card">
+                            <div class="vector-header">
+                                <span class="chart-label mono" data-i18n="dork_templates_title">QUICK DORK TEMPLATES</span>
+                            </div>
+                            <p class="dork-tpl-hint" data-i18n="dork_templates_hint">Applies operator &amp; extension filters while keeping your target domain.</p>
+                            <div id="dork-templates-list" class="dork-templates-grid"></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             MODULE 3: INTERACTIVE APPLICATION PENTEST METHODOLOGY MAP
+             ================================================================== -->
+        <section id="mod-map" class="wb-module" aria-labelledby="map-title">
+            <div class="map-top-panel">
+                <div class="map-title-row">
+                    <div>
+                        <h1 id="map-title" class="silver-heading wb-title" data-i18n="meth_heading">Application Pentest Methodology</h1>
+                        <p class="wb-subtitle" data-i18n="meth_hint">Scroll or pinch to zoom · Drag to pan · Select a phase below to focus the diagram</p>
+                    </div>
+
+                    <div class="zoom-bar">
+                        <button type="button" class="btn-ghost btn-xs" onclick="toggleMapContrast()" id="map-contrast-btn">Original Colors</button>
+                        <div class="zoom-group">
+                            <button type="button" class="zoom-btn" onclick="stepMapZoom(-0.25)" aria-label="Zoom out">&minus;</button>
+                            <span id="meth-zoom-label" class="zoom-readout mono">100%</span>
+                            <button type="button" class="zoom-btn" onclick="stepMapZoom(0.25)" aria-label="Zoom in">+</button>
+                            <button type="button" class="zoom-btn zoom-reset" onclick="fitMapToViewport()" data-i18n="meth_fit">Fit</button>
+                            <button type="button" class="zoom-btn zoom-reset" onclick="resetMap100()">1:1</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smooth Camera Phase Bookmarks -->
+                <div class="phase-bookmarks">
+                    <span class="preset-label mono" data-i18n="map_phases_label">PHASE:</span>
+                    <button type="button" class="phase-chip active" data-phase="overview" onclick="focusMapPhase('overview', this)" data-i18n="phase_all">Overview</button>
+                    <button type="button" class="phase-chip" data-phase="recon" onclick="focusMapPhase('recon', this)" data-i18n="phase_recon">1. Scope &amp; Recon</button>
+                    <button type="button" class="phase-chip" data-phase="injection" onclick="focusMapPhase('injection', this)" data-i18n="phase_inj">2. XSS, SSTI &amp; SQLi</button>
+                    <button type="button" class="phase-chip" data-phase="files" onclick="focusMapPhase('files', this)" data-i18n="phase_files">3. LFI, XXE &amp; Upload</button>
+                    <button type="button" class="phase-chip" data-phase="logic" onclick="focusMapPhase('logic', this)" data-i18n="phase_logic">4. Smuggling, Cache &amp; Logic</button>
+                </div>
+            </div>
+
+            <!-- Interactive Pan/Zoom Canvas + Corner Mini-Map -->
+            <div id="map-viewport" class="map-viewport" aria-label="Interactive Application Pentest Methodology Map">
+                <div id="map-stage" class="map-stage">
+                    <object id="methodology-svg" class="methodology-svg dark-adapted" data="../assets/methodology.svg" type="image/svg+xml" width="1639" height="1120" aria-label="Application Pentest Methodology Diagram"></object>
+                </div>
+                <div id="map-gesture-layer" class="map-gesture-layer"></div>
+
+                <!-- Corner Mini-Map Navigator -->
+                <div id="meth-minimap" class="meth-minimap" title="Mini-Map Navigator">
+                    <svg viewBox="0 0 163.9 112" class="minimap-svg" aria-hidden="true">
+                        <rect x="28" y="4" width="43" height="6" rx="1" fill="rgba(148,163,184,0.28)"></rect>
+                        <rect x="28" y="12" width="24" height="6" rx="1" fill="rgba(139,131,186,0.32)"></rect>
+                        <rect x="30" y="24" width="20" height="42" rx="1.5" fill="rgba(148,163,184,0.18)"></rect>
+                        <rect x="55" y="15" width="18" height="92" rx="1.5" fill="rgba(139,131,186,0.26)"></rect>
+                        <rect x="82" y="7" width="41" height="28" rx="1.5" fill="rgba(148,163,184,0.22)"></rect>
+                        <rect x="82" y="37" width="22" height="65" rx="1.5" fill="rgba(148,163,184,0.18)"></rect>
+                        <rect id="minimap-rect" x="0" y="0" width="163.9" height="112" fill="rgba(148,163,184,0.12)" stroke="currentColor" stroke-width="1.5" rx="1.5"></rect>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             MODULE 4: BROWSER-CACHED INVENTORY & FINDING NOTES
+             ================================================================== -->
+        <section id="mod-inv" class="wb-module" aria-labelledby="inv-title">
+            <div class="module-control-strip">
+                <div class="module-top-row">
+                    <div>
+                        <h1 id="inv-title" class="silver-heading wb-title" data-i18n="inv_heading">Inventory</h1>
+                        <p class="wb-subtitle" data-i18n="inv_sub">Browser-cached CVSS calculations and Google Dork queries with persistent finding notes and risk telemetry.</p>
+                    </div>
+
+                    <!-- Type Filter Selector (Stays above charts on mobile like CVSS version pills) -->
+                    <div class="ver-pills inv-filter-pills" role="tablist" aria-label="Inventory Filter">
+                        <button type="button" class="ver-pill inv-filter-pill active" data-invfilter="all" onclick="setInvFilter('all')">
+                            <span data-i18n="inv_flt_all">All</span>
+                            <span id="inv-cnt-all" class="inv-pill-num mono">0</span>
+                        </button>
+                        <button type="button" class="ver-pill inv-filter-pill" data-invfilter="cvss" onclick="setInvFilter('cvss')">
+                            <span>CVSS</span>
+                            <span id="inv-cnt-cvss" class="inv-pill-num mono">0</span>
+                        </button>
+                        <button type="button" class="ver-pill inv-filter-pill" data-invfilter="dork" onclick="setInvFilter('dork')">
+                            <span>Dorker</span>
+                            <span id="inv-cnt-dork" class="inv-pill-num mono">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Plaintext Local Storage Advisory Notice -->
+                <div class="wb-plaintext-banner" role="note">
+                    <svg class="wb-plaintext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span data-i18n="inv_plaintext_banner">All inputs, saved items, and notes are stored locally in your browser as unencrypted plaintext (localStorage / Cache) and are never sent to any server. Do not enter passwords, tokens, personal data, or confidential/NDA information.</span>
+                </div>
+            </div>
+
+            <!-- Main Two-Column Inventory Layout (On mobile: charts & notes stay on screen, item list opens via bottom-right FAB drawer) -->
+            <div class="studio-split-grid cvss-grid inv-grid">
+                <!-- Left on Desktop / Bottom-Up Animated Drawer on Mobile -->
+                <div id="inv-list-modal" class="cvss-metrics-shell inv-list-shell" aria-label="Saved Inventory Items">
+                    <div class="cvss-modal-backdrop" onclick="closeInvMobileModal()" aria-hidden="true"></div>
+                    <div class="cvss-modal-sheet">
+                        <div class="modal-sheet-grabber" aria-hidden="true"></div>
+                        <div class="cvss-modal-head">
+                            <div class="cvss-modal-title-wrap">
+                                <span class="cvss-modal-title" data-i18n="inv_drawer_title">Saved Inventory</span>
+                                <span id="inv-modal-live-pill" class="cvss-modal-score mono">0</span>
+                            </div>
+                            <button type="button" class="cvss-modal-x" onclick="closeInvMobileModal()" aria-label="Close">&times;</button>
+                        </div>
+
+                        <div class="metrics-pane cvss-metrics-body inv-items-pane">
+                            <!-- Search & Export Utility Card -->
+                            <div class="metric-section-card inv-toolbar-card">
+                                <div class="inv-toolbar-inner">
+                                    <div class="inv-search-wrap">
+                                        <svg class="inv-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        </svg>
+                                        <input type="text" id="inv-search-input" class="dork-input inv-search-input" spellcheck="false" data-i18n-ph="inv_search_ph" placeholder="Filter by name, vector, dork, or note..." oninput="onInvSearchChange()">
+                                    </div>
+                                    <div class="inv-toolbar-actions">
+                                        <span class="inv-cache-tag mono" data-i18n="inv_local_badge">LOCAL CACHE</span>
+                                        <div class="inv-bulk-btns">
+                                            <button type="button" class="btn-ghost btn-xs" onclick="exportAllInventoryMarkdown()">
+                                                <span data-i18n="inv_export_all">Export .md</span>
+                                            </button>
+                                            <button type="button" class="btn-ghost btn-xs inv-clear-all-btn" id="btn-inv-clear-all" onclick="clearAllInventory()">
+                                                <span data-i18n="inv_clear_all">Clear All</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Saved CVSS & Google Dork Items List -->
+                            <div id="inv-items-list" class="inv-items-list" role="list"></div>
+                        </div>
+
+                        <div class="cvss-modal-foot">
+                            <button type="button" class="btn-ghost btn-sm" onclick="exportAllInventoryMarkdown()">
+                                <span data-i18n="inv_export_all">Export .md</span>
+                            </button>
+                            <button type="button" class="btn-primary btn-sm" onclick="closeInvMobileModal()">
+                                <span data-i18n="btn_close">Close</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right on Desktop / Primary Visible Screen on Mobile (Charts + Persistent Item Notes) -->
+                <aside class="telemetry-pane cvss-charts-pane inv-charts-pane">
+                    <div class="telemetry-sticky">
+                        <!-- Dual Necessary SVG Charts Card: CVSS Severity Donut + Severity/Dork Count Histogram -->
+                        <div class="charts-duo-card cvss-duo-card">
+                            <div class="chart-cell">
+                                <div class="chart-label mono" data-i18n="inv_chart_risk">SEVERITY PROFILE</div>
+                                <div id="inv-risk-svg" class="svg-chart-stage"></div>
+                            </div>
+
+                            <div class="chart-cell">
+                                <div class="chart-label mono" data-i18n="inv_chart_dist">CATEGORY COUNTS</div>
+                                <div id="inv-bars-svg" class="svg-chart-stage"></div>
+                            </div>
+                        </div>
+
+                        <!-- Telemetry Coverage Bars -->
+                        <div class="subscores-card">
+                            <div class="chart-label mono" data-i18n="inv_breakdown_title">INVENTORY TELEMETRY</div>
+                            <div id="inv-subscores" class="subscores-list"></div>
+                        </div>
+
+                        <!-- Active Item Finding & Recon Note Card -->
+                        <div class="vector-card inv-note-card">
+                            <div class="vector-header">
+                                <span class="chart-label mono" data-i18n="inv_note_label">ITEM NOTES</span>
+                                <span id="inv-note-status" class="parse-status mono"></span>
+                            </div>
+
+                            <div id="inv-active-header" class="inv-active-header"></div>
+
+                            <textarea id="inv-note-textarea" class="dork-query-box inv-note-textarea" rows="6" spellcheck="false" data-i18n-ph="inv_note_ph" placeholder="Write finding details, affected endpoints, PoC steps, or recon observations..." oninput="onInvNoteInput()"></textarea>
+                            <p class="inv-plaintext-hint" data-i18n="inv_plaintext_short">Stored as unencrypted plaintext in local browser storage — do not enter secrets or confidential data.</p>
+
+                            <div class="vector-btn-row">
+                                <button type="button" class="btn-primary btn-sm" id="btn-inv-open-tool" onclick="promptActiveInvNavigation()">
+                                    <span data-i18n="inv_btn_goto">Open in Tool</span>
+                                    <span aria-hidden="true">&#8599;</span>
+                                </button>
+                                <button type="button" class="btn-ghost btn-sm" id="btn-inv-tpl" onclick="insertInvNoteTemplate()">
+                                    <span data-i18n="inv_btn_tpl">+ Finding Template</span>
+                                </button>
+                                <button type="button" class="btn-ghost btn-sm" id="btn-inv-copy-md" onclick="copyActiveInvMarkdown()">
+                                    <span data-i18n="btn_copy_md">Copy Markdown</span>
+                                </button>
+                                <button type="button" class="btn-ghost btn-sm inv-mobile-list-btn" onclick="openInvMobileModal()">
+                                    <span data-i18n="inv_btn_browse">Saved Items</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Mobile Bottom-Right Circular Floating Action Button (FAB) to Open Saved Inventory Drawer -->
+            <button type="button" id="inv-fab-btn" class="cvss-fab-btn inv-fab-btn" onclick="openInvMobileModal()" aria-label="Open Saved Inventory List">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 8v13H3V8"></path>
+                    <path d="M1 3h22v5H1z"></path>
+                    <path d="M10 12h4"></path>
+                </svg>
+            </button>
+        </section>
+
+        <!-- Confirmation Dialog: Go to CVSS Calculation / Google Dorker Query? -->
+        <div id="inv-confirm-modal" class="wb-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="inv-confirm-title" hidden>
+            <div class="wb-confirm-backdrop" onclick="closeInvConfirmModal(false)" aria-hidden="true"></div>
+            <div class="wb-confirm-card">
+                <div class="wb-confirm-badge-row">
+                    <span id="inv-confirm-type-badge" class="metric-sec-badge mono">CVSS</span>
+                    <span id="inv-confirm-sev-badge" class="wb-confirm-sev mono"></span>
+                </div>
+                <h2 id="inv-confirm-title" class="silver-heading wb-confirm-title">Go to CVSS Calculation?</h2>
+                <p id="inv-confirm-name" class="wb-confirm-item-name"></p>
+                <div id="inv-confirm-preview" class="wb-confirm-code mono"></div>
+                <div class="wb-confirm-actions">
+                    <button type="button" class="btn-ghost btn-sm" onclick="closeInvConfirmModal(true)">
+                        <span data-i18n="confirm_no">No</span>
+                    </button>
+                    <button type="button" id="inv-confirm-yes-btn" class="btn-primary btn-sm" onclick="confirmNavigateToInventoryItem()">
+                        <span data-i18n="confirm_yes">Yes</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="wb-footer">
+        <div class="wb-footer-inner">
+            <span>&copy; 2026 Ferit Özner · AppSec Workbench</span>
+            <span class="mono wb-footer-note" data-i18n="footer_note">Client-Side Only · Plaintext Browser Storage — Do Not Enter Sensitive Data</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
