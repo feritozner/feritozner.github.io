@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BASTION TD — ISOMETRIC PIXEL-ART TOWER DEFENSE
+   KEEP 27 — ISOMETRIC PIXEL-ART TOWER DEFENSE
    - Large 27x27 random map (2-3 roads) with pan / zoom camera + minimap
    - Economy: stable +2 coin/s, multiplied by workers sent to forests, mines, ponds
    - Fixed build pads · tower merge (level-up + hybrids) · card bar with cooldowns
@@ -37,7 +37,7 @@
             hint_worker: 'Release to send worker',
             hint_poor: 'Not enough coins',
             hint_cd: 'Card is recharging',
-            menu_title: 'BASTION TD',
+            menu_title: 'KEEP 27',
             menu_desc: 'Defend the central keep on a huge random map with 2–3 roads. Income is a steady +2 coins/s — send workers to forests, mines and fishing ponds to multiply it. Drag the map to explore, drag cards onto pads, merge towers into hybrids and call one-shot air and ground support.',
             paused_title: 'PAUSED', paused_desc: 'Game paused.',
             over_title: 'KEEP DESTROYED', over_desc: 'Your keep fell on wave {0}.',
@@ -68,7 +68,7 @@
             hint_worker: 'İşçiyi göndermek için bırakın',
             hint_poor: 'Yeterli altın yok',
             hint_cd: 'Kart yeniden doluyor',
-            menu_title: 'BASTION TD',
+            menu_title: 'KEEP 27',
             menu_desc: '2–3 yollu dev bir rastgele haritada merkezdeki kaleyi savunun. Gelir sabit saniyede +2 altındır — çarpanı artırmak için işçileri orman, maden ve balık göllerine gönderin. Haritayı sürükleyerek gezin, kartları yuvalara sürükleyin, kuleleri melezlere dönüştürün ve tek kullanımlık hava / kara desteği çağırın.',
             paused_title: 'DURAKLATILDI', paused_desc: 'Oyun duraklatıldı.',
             over_title: 'KALE YIKILDI', over_desc: 'Kaleniz {0}. dalgada düştü.',

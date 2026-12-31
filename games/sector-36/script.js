@@ -1740,13 +1740,19 @@
                 const by = floorY - boxH;
 
                 if (obj.kind === 'medkit') {
+                    if (boxW >= 14) {
+                        const hw = boxW * 0.34;
+                        const hh = Math.max(1.5, boxH * 0.14);
+                        ctx.fillStyle = '#374151';
+                        ctx.fillRect(screenX - hw * 0.5, by - hh, hw, hh);
+                    }
                     ctx.fillStyle = '#e5e7eb';
-                    ctx.strokeStyle = '#6b7280';
+                    ctx.strokeStyle = '#15803d';
                     ctx.lineWidth = 1.2;
                     ctx.fillRect(bx, by, boxW, boxH);
                     ctx.strokeRect(bx, by, boxW, boxH);
-                    // Classic red medical cross
-                    ctx.fillStyle = '#dc2626';
+                    // Geneva-safe emerald green medical cross
+                    ctx.fillStyle = '#16a34a';
                     const cw = Math.max(2, boxW * 0.38);
                     const ct = Math.max(1.5, boxH * 0.18);
                     ctx.fillRect(screenX - cw * 0.5, by + boxH * 0.5 - ct * 0.5, cw, ct);

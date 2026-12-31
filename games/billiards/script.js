@@ -13,7 +13,7 @@
        ---------------------------------------------------------------------- */
     const I18N = {
         en: {
-            game_title_badge: '8-BALL POOL',
+            game_title_badge: '8-BALL BILLIARDS',
             mode_ai: 'vs AI',
             mode_solo: 'Solo',
             btn_back: 'Games',
