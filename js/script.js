@@ -253,7 +253,7 @@ const PROJECTS_DATA = [
     },
     {
         id: 'miras',
-        previewDomain: '127.0.0.1/__waf__/ // miras-management-panel',
+        previewDomain: 'github.com/feritozner/MIRAS-316',
         tag: {
             en: 'ENSEMBLE ML · NGINX/OPENRESTY + LUA · HYBRID WAF & MANAGEMENT PANEL',
             tr: 'ENSEMBLE ML · NGINX/OPENRESTY + LUA · HİBRİT WAF & YÖNETİM PANELİ'
@@ -278,8 +278,8 @@ const PROJECTS_DATA = [
                 'Etkileşimli Tehdit Grafiği, payload vurgulama, O(1) otomatik/manuel IP engelleme ve DoS/bütçe korumalı çift dilli yönetim paneli'
             ]
         },
-        comingSoon: true,
-        primaryLabel: { en: 'Coming Soon', tr: 'Coming Soon' },
+        primaryGithubUrl: 'https://github.com/feritozner/MIRAS-316',
+        primaryLabel: { en: 'View on GitHub', tr: "GitHub'da İncele" },
         screenshots: [
             {
                 src: 'assets/projects/miras/login_page.png',
